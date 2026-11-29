@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azure Databricks & Data Engineering Interview Masterclass Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #080d1a;
+      --bg-secondary: #0f1623;
+      --bg-card: #131b2e;
+      --bg-code: #0b1120;
+      --text-main: #e2e8f4;
+      --text-muted: #8b97b0;
+      --accent-blue: #4f8ef7;
+      --accent-teal: #2dd4bf;
+      --accent-amber: #fbbf24;
+      --accent-purple: #7c5cfc;
+      --accent-rose: #fb7185;
+      --accent-green: #22c55e;
+      --border-color: #1a2540;
+      --border-highlight: #4f8ef7;
+      --tag-bg: rgba(79, 142, 247, 0.12);
+      --highlight-yellow: #fef08a;
+      --highlight-yellow-text: #854d0e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-blue); border-radius: 3px; }
+
+    .back-portfolio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      width: 100%;
+      padding: 8px 12px;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      background: rgba(79, 142, 247, 0.1);
+      border: 1px solid rgba(79, 142, 247, 0.35);
+      color: #93b8fa;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .back-portfolio-btn:hover {
+      background: rgba(79, 142, 247, 0.22);
+      border-color: var(--accent-blue);
+      color: #fff;
+      transform: translateX(-2px);
+    }
+
+    .author-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--accent-blue);
+      background: rgba(79, 142, 247, 0.1);
+      border: 1px solid rgba(79, 142, 247, 0.28);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .q-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .q-card:hover {
+      border-color: rgba(79, 142, 247, 0.45);
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(79, 142, 247, 0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      transition: transform 0.2s ease;
+    }
+    .back-to-top:hover { transform: translateY(-3px); }
+
+    /* Sidebar Navigation */
+    #sidebar {
+      width: 320px;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border-color);
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      padding: 1.5rem 1rem;
+      z-index: 100;
+    }
+
+    #sidebar h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .badge-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: rgba(45, 212, 191, 0.15);
+      color: var(--accent-teal);
+      display: inline-block;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-box {
+      width: 100%;
+      background: #1f2937;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #fff;
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+      outline: none;
+    }
+    .search-box:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .nav-group-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin: 1.2rem 0 0.5rem 0.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 7px 10px;
+      border-radius: 6px;
+      color: #d1d5db;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .nav-item a:hover, .nav-item a.active {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-blue);
+      font-weight: 600;
+      transform: translateX(3px);
+    }
+
+    .nav-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 6px;
+      border-radius: 4px;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    /* Main Content Area */
+    #main-content {
+      margin-left: 320px;
+      flex: 1;
+      padding: 2.5rem 3.5rem;
+      max-width: 1200px;
+    }
+
+    header.main-header {
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff 30%, var(--accent-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.8rem;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 800px;
+    }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      transition: border-color 0.2s ease;
+      scroll-margin-top: 2rem;
+    }
+
+    .q-card:hover {
+      border-color: var(--border-highlight);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .q-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .q-num-pill {
+      background: linear-gradient(135deg, var(--accent-blue), #2563eb);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      letter-spacing: 0.03em;
+    }
+
+    .tag-container {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .tag.amber { background: rgba(251, 191, 36, 0.12); color: var(--accent-amber); border-color: rgba(251, 191, 36, 0.25); }
+    .tag.purple { background: rgba(192, 132, 252, 0.12); color: var(--accent-purple); border-color: rgba(192, 132, 252, 0.25); }
+    .tag.green { background: rgba(52, 211, 153, 0.12); color: var(--accent-green); border-color: rgba(52, 211, 153, 0.25); }
+
+    /* Highlight Key Concepts */
+    .key-point {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid var(--accent-blue);
+      padding: 0.9rem 1.2rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+
+    .key-point strong {
+      color: var(--accent-blue);
+    }
+
+    .alert-box {
+      background: rgba(251, 191, 36, 0.08);
+      border-left: 4px solid var(--accent-amber);
+      padding: 0.9rem 1.2rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .alert-box strong { color: var(--accent-amber); }
+
+    .highlight-pill {
+      background: rgba(254, 240, 138, 0.2);
+      color: #fef08a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Tables */
+    table.custom-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2rem 0;
+      font-size: 0.9rem;
+    }
+
+    table.custom-table th {
+      background: var(--bg-card);
+      color: var(--accent-blue);
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      font-weight: 600;
+    }
+
+    table.custom-table td {
+      padding: 9px 14px;
+      border: 1px solid var(--border-color);
+      color: #e5e7eb;
+    }
+
+    table.custom-table tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Code Blocks */
+    pre {
+      background: var(--bg-code);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.2rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      color: var(--accent-teal);
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .code-badge {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Conversational script box */
+    .script-box {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .script-box-header {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .script-text {
+      font-style: italic;
+      color: #f1f5f9;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      #sidebar { width: 100%; position: relative; height: auto; }
+      #main-content { margin-left: 0; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside id="sidebar">
+    <a href="index.html" class="back-portfolio-btn">← Back to Portfolio</a>
+    <h2>🎯 DE Interview Master</h2>
+    <span class="badge-sub">Azure Databricks & Spark 2026</span>
+    <input type="text" id="searchBar" class="search-box" placeholder="🔍 Search topics..." onkeyup="filterTopics()">
+
+    <div class="nav-group-title">Spark Performance & Core</div>
+    <ul class="nav-list">
+      <li class="nav-item"><a href="#q1"><span class="nav-num">1</span> Huge Data Processing</a></li>
+      <li class="nav-item"><a href="#q2"><span class="nav-num">2</span> Memory Spill Issue</a></li>
+      <li class="nav-item"><a href="#q3"><span class="nav-num">3</span> Data Skew & Stragglers</a></li>
+      <li class="nav-item"><a href="#q13"><span class="nav-num">13</span> Catalyst Optimizer</a></li>
+      <li class="nav-item"><a href="#q14"><span class="nav-num">14</span> Spark Architecture</a></li>
+    </ul>
+
+    <div class="nav-group-title">Delta Lake & Governance</div>
+    <ul class="nav-list">
+      <li class="nav-item"><a href="#q4"><span class="nav-num">4</span> Delta Lake MERGE</a></li>
+      <li class="nav-item"><a href="#q5"><span class="nav-num">5</span> Unity Catalog</a></li>
+      <li class="nav-item"><a href="#q6"><span class="nav-num">6</span> Vacuum & Time Travel</a></li>
+      <li class="nav-item"><a href="#q7"><span class="nav-num">7</span> Lakehouse Validation</a></li>
+    </ul>
+
+    <div class="nav-group-title">Data Engineering Patterns</div>
+    <ul class="nav-list">
+      <li class="nav-item"><a href="#q10"><span class="nav-num">10</span> SCD Type 1 & Type 2</a></li>
+      <li class="nav-item"><a href="#q11"><span class="nav-num">11</span> Data Quality (DQ) Queries</a></li>
+      <li class="nav-item"><a href="#q12"><span class="nav-num">12</span> PK Checks & Deduplication</a></li>
+      <li class="nav-item"><a href="#q15b"><span class="nav-num">15B</span> Late Arriving Data</a></li>
+    </ul>
+
+    <div class="nav-group-title">Operations & CI/CD</div>
+    <ul class="nav-list">
+      <li class="nav-item"><a href="#q8"><span class="nav-num">8</span> Cluster & Query Overloading</a></li>
+      <li class="nav-item"><a href="#q9"><span class="nav-num">9</span> Cluster Upgrade & Migration</a></li>
+      <li class="nav-item"><a href="#q15a"><span class="nav-num">15A</span> Azure DevOps CI/CD Flow</a></li>
+      <li class="nav-item"><a href="#q15c"><span class="nav-num">15C</span> Production Challenges</a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+    <header class="main-header">
+      <span class="author-pill">Debaranjan Behera · Technical Architect · Sample Interview Q&amp;A</span>
+      <h1>Azure Databricks Senior Interview Cheat-Sheet</h1>
+      <p class="subtitle">Complete, simple, point-by-point explanations for the top 15+ real-world questions asked in Azure Data Engineering, Databricks, PySpark, and Delta Lake technical interviews.</p>
+    </header>
+
+    <!-- Q1: HUGE DATA PROCESSING -->
+    <section id="q1" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">01</span> How to Handle Huge Data Processing?</h2>
+        <div class="tag-container">
+          <span class="tag">Scalability</span>
+          <span class="tag amber">Optimization</span>
+        </div>
+      </div>
+      <p>When dealing with terabytes or petabytes of data, Spark can fail if you treat it like a traditional database. We handle huge data processing using <strong>5 core pillars</strong>:</p>
+      
+      <div class="key-point">
+        <strong>1. Partition Pruning & Liquid Clustering (CLUSTER BY):</strong> Never scan the whole table! Partition by high-level dates (e.g., Year/Month) or use Databricks <strong>Liquid Clustering</strong> (<code>CLUSTER BY (CustomerID, IncidentDate)</code>) so Spark skips 90% of files automatically during reads.
+      </div>
+      <div class="key-point">
+        <strong>2. Enable Adaptive Query Execution (AQE):</strong> Ensure AQE is enabled (<code>spark.sql.adaptive.enabled = true</code>). AQE dynamically merges tiny shuffle partitions, handles data skew, and converts Sort-Merge Joins into Broadcast Joins at runtime.
+      </div>
+      <div class="key-point">
+        <strong>3. File Compaction (OPTIMIZE & Z-ORDER):</strong> Avoid the "small file problem" by running <code>OPTIMIZE table_name ZORDER BY (primary_keys)</code> regularly so files stay in the ideal <strong>128 MB to 1 GB</strong> range.
+      </div>
+      <div class="key-point">
+        <strong>4. Incremental Micro-Batching (Auto Loader):</strong> Instead of running massive multi-hour batch queries, ingest continuously or incrementally in micro-batches using Auto Loader (<code>cloudFiles</code>) so you only process new/changed files.
+      </div>
+      <div class="key-point">
+        <strong>5. Cluster Autoscaling & Spot Instances:</strong> Use multi-node autoscaling clusters with Memory-Optimized worker types (e.g., Azure <code>E-series</code>) and utilize Spot VMs for worker nodes to cut compute costs by up to 60%.
+      </div>
+
+      <div class="script-box">
+        <div class="script-box-header">💬 How to say this in an interview</div>
+        <div class="script-text">
+          "To process huge datasets in Databricks, I focus on minimizing I/O and tuning Spark execution. First, we use Delta Liquid Clustering or Z-ORDER to maximize data skipping so queries only scan required files. Second, we rely on Adaptive Query Execution (AQE) to dynamically coalesce shuffle partitions and optimize joins at runtime. Finally, instead of massive monolith batch loads, we use incremental ingestion via Auto Loader to process manageable deltas."
+        </div>
+      </div>
+    </section>
+
+    <!-- Q2: DATA MEMORY SPILL ISSUE -->
+    <section id="q2" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">02</span> Data Memory Spill Issue (Spill to Disk)</h2>
+        <div class="tag-container">
+          <span class="tag amber">Memory Leak</span>
+          <span class="tag">Spark UI</span>
+        </div>
+      </div>
+      <p><strong>What is Memory Spill?</strong> Spill occurs when an executor's execution RAM (JVM Heap) cannot hold the data required for a wide transformation (like a sort, join, or groupBy). Spark is forced to serialize the in-memory data and <strong>spill it to worker local SSD disk</strong>.</p>
+      
+      <table class="custom-table">
+        <tr>
+          <th>Metric in Spark UI</th>
+          <th>What It Means</th>
+          <th>Severity</th>
+        </tr>
+        <tr>
+          <td><code>Spill (Memory)</code></td>
+          <td>Size of data in RAM before serialization.</td>
+          <td>Warning indicator</td>
+        </tr>
+        <tr>
+          <td><code>Spill (Disk)</code></td>
+          <td>Compressed size of data written to local disk.</td>
+          <td><span class="highlight-pill">Performance killer (10x-50x slowdown)</span></td>
+        </tr>
+      </table>
+
+      <div class="alert-box">
+        <strong>Top 3 Causes of Spill:</strong>
+        <ol style="margin-left: 1.2rem; margin-top: 0.3rem;">
+          <li><strong>Too Few Shuffle Partitions:</strong> Default <code>spark.sql.shuffle.partitions = 200</code>. On 1 TB of data, each partition holds ~5 GB, overflowing executor RAM!</li>
+          <li><strong>Data Skew:</strong> One key has millions of records landing on a single executor.</li>
+          <li><strong>Unnecessary Caching (<code>.cache()</code>):</strong> Pinning large DataFrames in memory that squeeze out execution memory.</li>
+        </ol>
+      </div>
+
+      <div class="key-point">
+        <strong>How to Fix Memory Spill:</strong>
+        <ul>
+          <li><strong>Increase Shuffle Partitions:</strong> Increase partitions so each partition is around <strong>100MB - 200MB</strong>:
+            <code>spark.conf.set("spark.sql.shuffle.partitions", 1200)</code>
+          </li>
+          <li><strong>Enable AQE:</strong> <code>spark.sql.adaptive.coalescePartitions.enabled = true</code> dynamically sizes partitions.</li>
+          <li><strong>Right-Size Worker Nodes:</strong> Switch from compute-heavy (D-series) to Memory-Optimized nodes (E-series, e.g. <code>Standard_E8ds_v5</code>).</li>
+          <li><strong>Remove Inefficient Caching:</strong> Unpersist unused DataFrames with <code>df.unpersist()</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Q3: DATA SKEW -->
+    <section id="q3" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">03</span> Data Skew & The Straggler Task Problem</h2>
+        <div class="tag-container">
+          <span class="tag rose">Top Interview Question</span>
+          <span class="tag">Performance</span>
+        </div>
+      </div>
+      <p><strong>What is Data Skew?</strong> An uneven distribution of data across partitions. In the Spark UI, you will see <strong>199 tasks finish in 10 seconds, but 1 task takes 30 minutes</strong> or fails with OOM. This single slow task is called a <span class="highlight-pill">Straggler</span>.</p>
+
+      <div class="key-point">
+        <strong>The 4 Ways We Fix Data Skew:</strong>
+        <ol style="margin-left: 1.2rem; margin-top: 0.4rem;">
+          <li><strong>Enable AQE Skew Join (Zero Code Change):</strong>
+            <pre><code>spark.conf.set("spark.sql.adaptive.skewJoin.enabled", "true")
+spark.conf.set("spark.sql.adaptive.skewJoin.skewedPartitionFactor", 5)</code></pre>
+            Spark automatically splits large skewed partitions into smaller sub-partitions.
+          </li>
+          <li><strong>Broadcast Join for Small Tables:</strong> If one table is small (&lt; 2GB, like a dimension or lookup table), broadcast it to avoid the shuffle phase entirely:
+            <pre><code>from pyspark.sql.functions import broadcast
+df_joined = df_claims.join(broadcast(dim_coverage), "CoverageCode")</code></pre>
+          </li>
+          <li><strong>Key Salting (For 2 Large Skewed Tables):</strong>
+            Add a random prefix (salt) from <code>0 to N-1</code> to the skewed key on the left table, and replicate the right table keys by exploded array <code>[0..N-1]</code>. This spreads the hot key across multiple executors!
+          </li>
+          <li><strong>Filter or Isolate Null/Default Keys:</strong> Many times skew is caused by <code>NULL</code> or default values (e.g., <code>CustomerID = 0</code>). Separate them before joining and union later.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Q4: MERGE QUERY -->
+    <section id="q4" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">04</span> Delta Lake MERGE Query Optimization</h2>
+        <div class="tag-container">
+          <span class="tag green">Delta Lake</span>
+          <span class="tag">SCD</span>
+        </div>
+      </div>
+      <p>The <code>MERGE INTO</code> command performs atomic inserts, updates, and deletes (UPSERTs) in a single transaction.</p>
+      
+      <div class="alert-box">
+        <strong>How Delta MERGE Works Internally (2-Phase Execution):</strong>
+        <ol style="margin-left: 1.2rem;">
+          <li><strong>Phase 1 (Inner Join Scan):</strong> Delta scans the target table to identify which Parquet files contain matching keys.</li>
+          <li><strong>Phase 2 (Rewrite):</strong> Delta reads only those specific matching files, rewrites them with updated data into new Parquet files, and commits to the Delta Log.</li>
+        </ol>
+      </div>
+
+      <div class="key-point">
+        <strong>Why MERGE Becomes Slow & How to Optimize It:</strong>
+        <ul>
+          <li><strong>Problem:</strong> Full table scan during Phase 1 across millions of rows.</li>
+          <li><strong>Optimization 1 (Z-ORDER on Join Key):</strong>
+            <code>OPTIMIZE fct_claim ZORDER BY (ClaimID);</code>
+            Allows Delta Data Skipping to bypass 85% of files.
+          </li>
+          <li><strong>Optimization 2 (Partition Pruning in ON Clause):</strong> Always include partition columns in the merge condition:
+            <pre><code class="language-sql">MERGE INTO silver.fct_claim AS target
+USING updates AS source
+ON target.IncidentYear = source.IncidentYear -- PARTITION PRUNING!
+   AND target.ClaimID = source.ClaimID
+WHEN MATCHED THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *;</code></pre>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Q5: UNITY CATALOG -->
+    <section id="q5" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">05</span> Unity Catalog (UC)</h2>
+        <div class="tag-container">
+          <span class="tag">Security</span>
+          <span class="tag purple">Governance</span>
+        </div>
+      </div>
+      <p><strong>What is Unity Catalog?</strong> The unified governance and security layer for data and AI assets across multiple Databricks workspaces.</p>
+
+      <div class="key-point">
+        <strong>Key Concepts You Must Mention:</strong>
+        <ul>
+          <li><strong>3-Level Namespace:</strong> Replaces old 2-level Hive metastore with:
+            <br><code>&lt;catalog&gt;.&lt;schema&gt;.&lt;table_or_view&gt;</code> (e.g., <code>bronze_catalog.raw_data.claims</code>).
+          </li>
+          <li><strong>Centralized Access Control:</strong> Standard ANSI SQL grants across all workspaces:
+            <code>GRANT SELECT ON TABLE gold.fact_claims TO `finance-team`;</code>
+          </li>
+          <li><strong>Automated Data Lineage:</strong> Visual table-level and column-level lineage graph showing exactly which notebook or query created each column.</li>
+          <li><strong>Storage Credentials & External Locations:</strong> No hardcoded storage account keys or SAS tokens. Uses Azure Managed Identity (Access Connector).</li>
+          <li><strong>Row Filtering & Column Masking:</strong> Dynamic PII protection (e.g. mask Social Security Numbers or Credit Cards for non-admin users).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Q6: VACUUM -->
+    <section id="q6" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">06</span> Vacuum in Delta Lake</h2>
+        <div class="tag-container">
+          <span class="tag amber">Storage Clean</span>
+          <span class="tag">Cost Saving</span>
+        </div>
+      </div>
+      <p><strong>What is VACUUM?</strong> When you run <code>UPDATE</code>, <code>DELETE</code>, or <code>MERGE</code>, Delta Lake does not overwrite old files. It writes new files and marks old files as obsolete in the transaction log. <code>VACUUM</code> physically deletes these obsolete data files from cloud storage (ADLS Gen2) to save money.</p>
+
+      <pre><code class="language-sql">-- Removes files older than default 7 days (168 hours)
+VACUUM bronze_catalog.raw_data.claims;
+
+-- Removes files older than 30 days
+VACUUM bronze_catalog.raw_data.claims RETAIN 720 HOURS;</code></pre>
+
+      <div class="alert-box">
+        <strong>⚠️ Crucial Interview Trade-off (Time Travel vs. Storage Cost):</strong>
+        Once you vacuum files past 7 days, you <strong>CANNOT use Delta Time Travel</strong> to query versions older than 7 days (<code>RESTORE TABLE ... TO VERSION AS OF</code> will fail)!
+      </div>
+    </section>
+
+    <!-- Q7: LAKE BASE / LAKEHOUSE VALIDATION -->
+    <section id="q7" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">07</span> Lakehouse / Lake Base Validation</h2>
+        <div class="tag-container">
+          <span class="tag green">Audit</span>
+          <span class="tag">Reconciliation</span>
+        </div>
+      </div>
+      <p><strong>What is it?</strong> Automated validation and reconciliation rules executed between pipeline layers (Source $\to$ Bronze $\to$ Silver $\to$ Gold) to guarantee data integrity.</p>
+
+      <div class="key-point">
+        <strong>The 4 Validation Steps We Perform:</strong>
+        <ol style="margin-left: 1.2rem;">
+          <li><strong>Row Count Reconciliation:</strong> Verify that records extracted from On-Prem source match records landed in Bronze (<code>source_count == bronze_count</code>).</li>
+          <li><strong>Financial Sum / Metric Check:</strong> 
+            <code>assert round(sum_bronze_amount, 2) == round(sum_silver_amount, 2)</code>
+          </li>
+          <li><strong>Schema Drift & Unparseable Row Audit:</strong> Using Auto Loader's <code>_rescued_data</code> column to check if any corrupted columns or invalid types were received.</li>
+          <li><strong>Referential Integrity (Orphan Checks):</strong> Validate that all <code>PolicyID</code>s in <code>fct_claim</code> exist in <code>fct_policy</code>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Q8: OVERLOADING -->
+    <section id="q8" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">08</span> Cluster & Query Overloading</h2>
+        <div class="tag-container">
+          <span class="tag rose">Operations</span>
+        </div>
+      </div>
+      <p><strong>What is Overloading?</strong> When CPU or memory on driver/executors spikes to 100%, causing tasks to freeze, queue up, or crash with <code>ExecutorLostFailure</code> or timeouts.</p>
+
+      <div class="key-point">
+        <strong>Common Causes & Resolutions:</strong>
+        <ul>
+          <li><strong>Cause 1: Multi-Tenant Concurrency:</strong> Multiple developers or ADF pipelines running heavy queries simultaneously on a single shared cluster.
+            <br>👉 <strong>Fix:</strong> Use <strong>Single-Job Clusters (Automated Ephemeral Clusters)</strong> for scheduled production jobs, and assign separate interactive clusters for development.
+          </li>
+          <li><strong>Cause 2: High Concurrency Serverless Warehouses:</strong>
+            <br>👉 <strong>Fix:</strong> Enable Auto-Stop and Multi-Cluster Load Balancing on Databricks SQL Warehouses (e.g., scale between Min 1 and Max 5 clusters automatically).
+          </li>
+          <li><strong>Cause 3: High Broadcast Threshold:</strong> Accidentally broadcasting a 10 GB table causes driver memory saturation.
+            <br>👉 <strong>Fix:</strong> Keep <code>spark.sql.autoBroadcastJoinThreshold</code> at default 10MB or maximum 100MB.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Q9: CLUSTER UPGRADE & MIGRATION -->
+    <section id="q9" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">09</span> Cluster Upgrade (Databricks Runtime Upgrade)</h2>
+        <div class="tag-container">
+          <span class="tag">DevOps</span>
+          <span class="tag purple">DBR</span>
+        </div>
+      </div>
+      <p>Upgrading Databricks Runtime (DBR) (e.g., from <strong>DBR 13.3 LTS to DBR 14.3 / 15.4 LTS</strong>) brings new Spark features, Photon engine speedups, security patches, and Python upgrades.</p>
+
+      <div class="key-point">
+        <strong>Step-by-Step Cluster Upgrade Strategy in Production:</strong>
+        <ol style="margin-left: 1.2rem;">
+          <li><strong>Review Release Notes:</strong> Check for deprecated Spark SQL functions or Python package version changes (e.g., Pandas 2.0 migration).</li>
+          <li><strong>Clone & Test in Dev/QA:</strong> Clone the production job definition, point it to the new DBR version, and run full regression tests against test data.</li>
+          <li><strong>Benchmark Runtimes & Costs:</strong> Verify that job duration and DBU consumption remain equal or better under Photon.</li>
+          <li><strong>Cutover via CI/CD:</strong> Update the cluster configuration JSON in Git and deploy to production during the maintenance window.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Q10: SCD TYPE 1 & SCD TYPE 2 -->
+    <section id="q10" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">10</span> SCD Type 1 and Type 2 (SQL & PySpark Code)</h2>
+        <div class="tag-container">
+          <span class="tag green">Code Heavy</span>
+          <span class="tag amber">Core DE</span>
+        </div>
+      </div>
+      <p><strong>SCD Type 1:</strong> Overwrites old data. Stores only current state. (No history).<br>
+      <strong>SCD Type 2:</strong> Keeps full history by adding new rows with <code>StartDate</code>, <code>EndDate</code>, and <code>IsCurrent</code> flags.</p>
+
+      <h3 style="color: var(--accent-blue); margin-top: 1rem;">1. SCD Type 1 Implementation</h3>
+      <pre><code class="language-sql"><span class="code-badge">SQL (SCD Type 1)</span>
+MERGE INTO silver.dim_customer AS target
+USING incoming_customers AS source
+ON target.CustomerID = source.CustomerID
+WHEN MATCHED THEN
+  UPDATE SET target.CustomerCity = source.CustomerCity,
+             target.CustomerPhone = source.CustomerPhone,
+             target.UpdatedAt = current_timestamp()
+WHEN NOT MATCHED THEN
+  INSERT *;</code></pre>
+
+      <pre><code class="language-python"><span class="code-badge">PySpark (SCD Type 1)</span>
+from delta.tables import DeltaTable
+
+deltaTable = DeltaTable.forName(spark, "silver.dim_customer")
+
+deltaTable.alias("target").merge(
+    df_incoming.alias("source"),
+    "target.CustomerID = source.CustomerID"
+).whenMatchedUpdate(set={
+    "CustomerCity": "source.CustomerCity",
+    "CustomerPhone": "source.CustomerPhone",
+    "UpdatedAt": "current_timestamp()"
+}).whenNotMatchedInsertAll().execute()</code></pre>
+
+      <h3 style="color: var(--accent-purple); margin-top: 1.5rem;">2. SCD Type 2 Implementation (Full History)</h3>
+      <p>Standard SCD 2 pattern: Expire old active record and insert new active record.</p>
+
+      <pre><code class="language-sql"><span class="code-badge">SQL (SCD Type 2 Merge)</span>
+-- Step 1: Merge to close current active record when an update occurs
+MERGE INTO silver.dim_customer_scd2 AS target
+USING (
+  SELECT CustomerID as merge_key, * FROM incoming_customers
+  UNION ALL
+  -- Dummy null key to force an INSERT for new versions
+  SELECT NULL as merge_key, * FROM incoming_customers
+) AS source
+ON target.CustomerID = source.merge_key AND target.IsCurrent = true
+-- Close old active row
+WHEN MATCHED AND (target.CustomerCity <> source.CustomerCity) THEN
+  UPDATE SET target.EndDate = current_date(),
+             target.IsCurrent = false
+-- Insert new version
+WHEN NOT MATCHED THEN
+  INSERT (CustomerID, CustomerName, CustomerCity, StartDate, EndDate, IsCurrent)
+  VALUES (source.CustomerID, source.CustomerName, source.CustomerCity, current_date(), NULL, true);</code></pre>
+    </section>
+
+    <!-- Q11: DATA QUALITY (DQ) CHECKS -->
+    <section id="q11" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">11</span> Data Quality (DQ) Checks - Real Queries</h2>
+        <div class="tag-container">
+          <span class="tag">Data Quality</span>
+          <span class="tag green">SQL</span>
+        </div>
+      </div>
+
+      <div class="key-point">
+        <strong>The 4 Essential Production DQ Checks:</strong>
+      </div>
+
+      <pre><code class="language-sql"><span class="code-badge">SQL (Data Quality Suite)</span>
+-- 1. NULL / Mandatory Column Check (Primary Key must never be NULL)
+SELECT COUNT(*) AS null_pk_count 
+FROM bronze.claims 
+WHERE ClaimID IS NULL OR CustomerID IS NULL;
+
+-- 2. Range & Domain Boundary Check (Negative values not allowed)
+SELECT COUNT(*) AS invalid_amounts 
+FROM bronze.claims 
+WHERE ClaimAmount <= 0 OR DeductibleAmount < 0;
+
+-- 3. Format & Regex Validity Check
+SELECT COUNT(*) AS invalid_emails 
+FROM bronze.customers 
+WHERE Email NOT LIKE '%_@__%.__%';
+
+-- 4. Orphan Referential Integrity Check (Claims with non-existent Policy)
+SELECT c.ClaimID, c.PolicyID
+FROM silver.fct_claim c
+LEFT JOIN silver.fct_policy p ON c.PolicyID = p.PolicyID
+WHERE p.PolicyID IS NULL;</code></pre>
+    </section>
+
+    <!-- Q12: PK CHECK AND DEDUPLICATION -->
+    <section id="q12" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">12</span> Primary Key Check & Deduplication</h2>
+        <div class="tag-container">
+          <span class="tag amber">Window Functions</span>
+          <span class="tag">PySpark</span>
+        </div>
+      </div>
+      <p>When multiple records have the same Primary Key (due to re-runs or incremental CDC updates), we must keep only the latest record based on an audit column like <code>LastModifiedDate</code>.</p>
+
+      <pre><code class="language-sql"><span class="code-badge">SQL Deduplication (Window ROW_NUMBER)</span>
+WITH RankedRecords AS (
+  SELECT *,
+         ROW_NUMBER() OVER (
+           PARTITION BY ClaimID 
+           ORDER BY LastModifiedDate DESC, IngestionTimestamp DESC
+         ) AS rn
+  FROM bronze.claims
+)
+SELECT * EXCEPT(rn)
+FROM RankedRecords
+WHERE rn = 1;</code></pre>
+
+      <pre><code class="language-python"><span class="code-badge">PySpark Deduplication</span>
+from pyspark.sql.window import Window
+from pyspark.sql.functions import col, row_number
+
+# Method 1: Using Window function (Guarantees keeping the most recent record)
+windowSpec = Window.partitionBy("ClaimID").orderBy(col("LastModifiedDate").desc())
+
+df_deduped = df_claims \
+    .withColumn("rn", row_number().over(windowSpec)) \
+    .filter(col("rn") == 1) \
+    .drop("rn")
+
+# Method 2: Native dropDuplicates (Fast, but keeps arbitrary row if ordering not specified)
+df_simple_dedup = df_claims.sort(col("LastModifiedDate").desc()).dropDuplicates(["ClaimID"])</code></pre>
+    </section>
+
+    <!-- Q13: CATALYST OPTIMIZER -->
+    <section id="q13" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">13</span> Catalyst Optimizer (How Spark Runs Code)</h2>
+        <div class="tag-container">
+          <span class="tag purple">Architecture</span>
+          <span class="tag">Under the Hood</span>
+        </div>
+      </div>
+      <p>The <strong>Catalyst Optimizer</strong> is Spark's query execution engine. Whether you write SQL or PySpark DataFrame code, Catalyst transforms your high-level code into optimized Java bytecode in <strong>4 stages</strong>:</p>
+
+      <div class="key-point">
+        <strong>Stage 1: Analysis (Unresolved $\to$ Resolved Logical Plan)</strong>
+        <br>Checks table and column names against the Catalog (Unity Catalog or Hive Metastore) to ensure they actually exist and verifies data types.
+      </div>
+      <div class="key-point">
+        <strong>Stage 2: Logical Optimization (Rule-Based Optimization)</strong>
+        <br>Applies standard algebraic rules to improve query efficiency:
+        <ul>
+          <li><strong>Predicate Pushdown:</strong> Pushes <code>WHERE</code> clauses down directly to the storage layer (ADLS) so Spark reads fewer rows.</li>
+          <li><strong>Column Pruning:</strong> Drops unneeded columns early so Spark reads fewer bytes.</li>
+          <li><strong>Constant Folding:</strong> Replaces expressions like <code>1000 * 60</code> with <code>60000</code> at compile time.</li>
+        </ul>
+      </div>
+      <div class="key-point">
+        <strong>Stage 3: Physical Planning (Cost-Based Model - CBO)</strong>
+        <br>Generates multiple physical execution strategies and picks the cheapest one (e.g., deciding whether to do a <strong>Broadcast Hash Join</strong> vs <strong>Sort-Merge Join</strong>).
+      </div>
+      <div class="key-point">
+        <strong>Stage 4: Code Generation (Project Tungsten)</strong>
+        <br>Compiles the chosen physical plan into compact Java bytecode using Whole-Stage Code Generation (collapsing multiple operators into a single tight loop).
+      </div>
+    </section>
+
+    <!-- Q14: SPARK ARCHITECTURE -->
+    <section id="q14" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">14</span> Spark Cluster Architecture</h2>
+        <div class="tag-container">
+          <span class="tag">Core Spark</span>
+          <span class="tag blue">Master-Worker</span>
+        </div>
+      </div>
+      <p>Spark follows a <strong>Master-Worker (Driver-Executor)</strong> distributed architecture managed by a Cluster Manager.</p>
+
+      <table class="custom-table">
+        <tr>
+          <th>Component</th>
+          <th>Role in Cluster</th>
+          <th>What It Does</th>
+        </tr>
+        <tr>
+          <td><strong>Driver Node</strong></td>
+          <td>The Master Brain</td>
+          <td>Runs <code>SparkSession</code>, translates user code into a Directed Acyclic Graph (DAG), schedules tasks, and tracks executor status.</td>
+        </tr>
+        <tr>
+          <td><strong>Cluster Manager</strong></td>
+          <td>Resource Allocator</td>
+          <td>Provisions and scales virtual machines (YARN, Kubernetes, or Databricks Cluster Manager).</td>
+        </tr>
+        <tr>
+          <td><strong>Worker Nodes / Executors</strong></td>
+          <td>The Workhorses</td>
+          <td>Executes tasks in parallel, stores cached data in RAM, and sends results back to the driver.</td>
+        </tr>
+      </table>
+
+      <div class="alert-box">
+        <strong>Spark Execution Hierarchy (Memorize this order!):</strong>
+        <br>
+        $$\mathbf{Application} \longrightarrow \mathbf{Job} \ (\text{Triggered by an Action}) \longrightarrow \mathbf{Stage} \ (\text{Divided by Shuffles}) \longrightarrow \mathbf{Task} \ (\text{1 Task per Partition})$$
+      </div>
+
+      <div class="key-point">
+        <strong>Narrow vs. Wide Transformations:</strong>
+        <ul>
+          <li><strong>Narrow (No Shuffle):</strong> Data in a partition stays on the same worker node (e.g. <code>map()</code>, <code>filter()</code>, <code>select()</code>). Very fast!</li>
+          <li><strong>Wide (Shuffle Required):</strong> Data must be redistributed across the network to other nodes (e.g. <code>groupByKey()</code>, <code>join()</code>, <code>repartition()</code>). Expensive!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Q15A: AZURE DEVOPS CI/CD -->
+    <section id="q15a" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">15A</span> Azure DevOps CI/CD Deployment Flow</h2>
+        <div class="tag-container">
+          <span class="tag purple">CI/CD</span>
+          <span class="tag">Azure DevOps</span>
+        </div>
+      </div>
+      <p><strong>Our Real-World Deployment Flow:</strong> We do NOT merge to <code>develop</code> for QA or UAT testing. We deploy the <code>feature</code> branch directly to QA & UAT using ARM templates and Databricks CLI to keep the base branch clean.</p>
+
+      <div class="key-point">
+        <strong>Step-by-Step Flow:</strong>
+        <ol style="margin-left: 1.2rem;">
+          <li><strong>Feature Branch:</strong> Developer cuts <code>feature/xxx</code> from <code>develop</code> and tests in Dev workspace.</li>
+          <li><strong>Deploy to QA:</strong> Pipeline exports <strong>ARM template</strong> + Databricks notebooks (via <strong>Databricks CLI / REST API</strong>) directly from the <strong>feature branch</strong> into QA. QA team tests.</li>
+          <li><strong>Deploy to UAT:</strong> Deploys the same feature branch to UAT with UAT parameter files. Business users validate and provide sign-off.</li>
+          <li><strong>Mandatory PR into `develop`:</strong> Requires <strong>2 Approvals</strong>:
+            <br>• <strong>Tech Lead</strong>
+            <br>• <strong>One Senior Developer</strong>
+          </li>
+          <li><strong>Production Gate:</strong> Only the <strong>Release Manager</strong> can approve and trigger the production release pipeline during the maintenance window.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Q15B: LATE ARRIVING DATA -->
+    <section id="q15b" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">15B</span> How to Handle Late Arriving Data</h2>
+        <div class="tag-container">
+          <span class="tag green">ETL Pattern</span>
+        </div>
+      </div>
+      <p><strong>Example:</strong> A car accident occurs in May, but the repair invoice is submitted in July.</p>
+
+      <div class="key-point">
+        <strong>The 3 Solutions:</strong>
+        <ol style="margin-left: 1.2rem;">
+          <li><strong>Delta Lake MERGE:</strong> Matches on <code>ClaimID</code> and updates the historical record in place with zero duplicates.</li>
+          <li><strong>Inferred / Placeholder Dimension:</strong> If a claim arrives before the customer profile exists in CRM, insert a temporary placeholder (<code>CustomerName = 'Unknown/Pending'</code>) so the claim isn't lost. Update it when the customer arrives.</li>
+          <li><strong>Watermarking (Streaming):</strong> In Structured Streaming, define a threshold:
+            <code>df.withWatermark("IncidentDate", "10 days")</code>. Closes window after 10 days; late records go to a dead-letter table.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Q15C: TOP CHALLENGES -->
+    <section id="q15c" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">15C</span> Real Challenges Faced in ADF & Databricks</h2>
+        <div class="tag-container">
+          <span class="tag rose">Top Interview Question</span>
+        </div>
+      </div>
+
+      <div class="key-point">
+        <strong>1. Small File Problem:</strong> Frequent micro-batches created 50,000 tiny files. Solved by enabling <code>autoOptimize.optimizeWrite</code> and scheduling weekly <code>OPTIMIZE + VACUUM</code>.
+      </div>
+      <div class="key-point">
+        <strong>2. Slow Delta MERGE (45 min $\to$ 6 min):</strong> Solved by <code>ZORDER BY (ClaimID, ClaimDate)</code> and adding partition filters in the <code>ON</code> clause.
+      </div>
+      <div class="key-point">
+        <strong>3. Driver OOM:</strong> Developers running <code>.collect()</code> on millions of rows. Replaced with <code>.show(10)</code> and configured <code>spark.driver.maxResultSize</code>.
+      </div>
+      <div class="key-point">
+        <strong>4. ADF Metadata-Driven Sync:</strong> Managed 50+ tables using Azure SQL metadata table (<code>[dbo].[IngestionMetadata]</code>) driving Full vs. Incremental watermark loads automatically.
+      </div>
+    </section>
+
+  </main>
+
+  <button id="backToTop" class="back-to-top" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script>
+    const topBtn = document.getElementById('backToTop');
+    const navLinks = document.querySelectorAll('#sidebar .nav-item a');
+    const qSections = document.querySelectorAll('section.q-card');
+
+    window.addEventListener('scroll', () => {
+      if (topBtn) topBtn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+      let current = '';
+      qSections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    }, { passive: true });
+    function filterTopics() {
+      let input = document.getElementById('searchBar').value.toLowerCase();
+      let cards = document.getElementsByClassName('q-card');
+      let navItems = document.getElementsByClassName('nav-item');
+
+      for (let i = 0; i < cards.length; i++) {
+        let text = cards[i].innerText.toLowerCase();
+        if (text.includes(input)) {
+          cards[i].style.display = "";
+        } else {
+          cards[i].style.display = "none";
+        }
+      }
+
+      for (let j = 0; j < navItems.length; j++) {
+        let navText = navItems[j].innerText.toLowerCase();
+        if (navText.includes(input)) {
+          navItems[j].style.display = "";
+        } else {
+          navItems[j].style.display = "none";
+        }
+      }
+    }
+  </script>
+</body>
+</html>
