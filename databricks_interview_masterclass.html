@@ -86,19 +86,6 @@
       margin-bottom: 0.85rem;
     }
 
-    .q-card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 2rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
-      transition: border-color 0.25s ease, transform 0.25s ease;
-    }
-    .q-card:hover {
-      border-color: rgba(79, 142, 247, 0.45);
-    }
-
     .back-to-top {
       position: fixed;
       bottom: 1.5rem;
@@ -375,6 +362,9 @@
       overflow-x: auto;
       margin: 1rem 0;
       font-family: 'JetBrains Mono', monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+      -webkit-font-feature-settings: "liga" 0, "calt" 0;
       font-size: 0.86rem;
       color: #e2e8f0;
       line-height: 1.5;
@@ -383,6 +373,9 @@
 
     code {
       font-family: 'JetBrains Mono', monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+      -webkit-font-feature-settings: "liga" 0, "calt" 0;
       background: rgba(255, 255, 255, 0.08);
       padding: 2px 6px;
       border-radius: 4px;
@@ -436,6 +429,138 @@
       line-height: 1.6;
     }
 
+    /* Star Schema Visual Diagram Styles */
+    .star-schema-container {
+      background: #0d131f;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem 1rem;
+      margin: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .schema-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+    .schema-card {
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      width: 220px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .schema-card:hover {
+      transform: translateY(-2px);
+    }
+    .dim-card {
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .dim-card:hover {
+      border-color: var(--accent-blue);
+    }
+    .fact-card {
+      width: 270px;
+      background: linear-gradient(145deg, #1e1b4b, #0f172a);
+      border: 2px solid var(--accent-amber);
+      box-shadow: 0 0 25px rgba(251, 191, 36, 0.2);
+    }
+    .fact-card:hover {
+      border-color: #fde047;
+    }
+    .schema-card-header {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      margin-bottom: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 0.4rem;
+    }
+    .card-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .fact-badge {
+      background: rgba(251, 191, 36, 0.2);
+      color: var(--accent-amber);
+    }
+    .schema-cols {
+      list-style: none;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .pk-badge {
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #dc2626;
+      color: #fff;
+      margin-right: 5px;
+    }
+    .fk-badge {
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #0284c7;
+      color: #fff;
+      margin-right: 5px;
+    }
+    .measure-col {
+      color: #fde047;
+      font-weight: 600;
+    }
+    .schema-connector-v {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 44px;
+      justify-content: space-between;
+      position: relative;
+    }
+    .schema-connector-v .v-line {
+      width: 2px;
+      height: 100%;
+      background: #64748b;
+    }
+    .schema-connector-h {
+      display: flex;
+      align-items: center;
+      width: 45px;
+      justify-content: space-between;
+    }
+    .schema-connector-h .h-line {
+      height: 2px;
+      width: 100%;
+      background: #64748b;
+    }
+    .cardinality {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-teal);
+      background: #0d131f;
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+
     /* Responsive */
     @media (max-width: 900px) {
       body { flex-direction: column; }
@@ -473,6 +598,7 @@
     <div class="nav-group-title">Data Engineering Patterns</div>
     <ul class="nav-list">
       <li class="nav-item"><a href="#q10"><span class="nav-num">10</span> SCD Type 1 & Type 2</a></li>
+      <li class="nav-item"><a href="#q16"><span class="nav-num">16</span> Fact, Dim & Star Schema</a></li>
       <li class="nav-item"><a href="#q11"><span class="nav-num">11</span> Data Quality (DQ) Queries</a></li>
       <li class="nav-item"><a href="#q12"><span class="nav-num">12</span> PK Checks & Deduplication</a></li>
       <li class="nav-item"><a href="#q15b"><span class="nav-num">15B</span> Late Arriving Data</a></li>
@@ -776,62 +902,380 @@ VACUUM bronze_catalog.raw_data.claims RETAIN 720 HOURS;</code></pre>
     <!-- Q10: SCD TYPE 1 & SCD TYPE 2 -->
     <section id="q10" class="q-card">
       <div class="q-header">
-        <h2 class="q-title"><span class="q-num-pill">10</span> SCD Type 1 and Type 2 (SQL & PySpark Code)</h2>
+        <h2 class="q-title"><span class="q-num-pill">10</span> SCD Type 1 & SCD Type 2 Deep Dive (SQL & PySpark)</h2>
         <div class="tag-container">
           <span class="tag green">Code Heavy</span>
-          <span class="tag amber">Core DE</span>
+          <span class="tag amber">Core Data Engineering</span>
+          <span class="tag purple">Top Interview Topic</span>
         </div>
       </div>
-      <p><strong>SCD Type 1:</strong> Overwrites old data. Stores only current state. (No history).<br>
-      <strong>SCD Type 2:</strong> Keeps full history by adding new rows with <code>StartDate</code>, <code>EndDate</code>, and <code>IsCurrent</code> flags.</p>
+      <p>Slowly Changing Dimensions (SCD) manage how dimensional tables react when source attributes change over time. In enterprise data engineering, you are almost always asked to explain and write code for both <strong>SCD Type 1</strong> and <strong>SCD Type 2</strong>.</p>
 
-      <h3 style="color: var(--accent-blue); margin-top: 1rem;">1. SCD Type 1 Implementation</h3>
+      <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0;">
+
+      <!-- ======================================================== -->
+      <!-- PART A: SCD TYPE 1 DEEP DIVE -->
+      <!-- ======================================================== -->
+      <h3 style="color: var(--accent-blue); font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+        <span>🔹 Part A: SCD Type 1 (In-Place Overwrite)</span>
+      </h3>
+
+      <div class="key-point">
+        <strong>1. What is SCD Type 1 in Simple Words?</strong>
+        <br>SCD Type 1 <strong>overwrites existing records in place</strong> whenever new data arrives. It maintains only the <strong>latest current state</strong>. No historical versions are kept.
+        <br><br>
+        <strong>When to use:</strong>
+        <ul style="margin-left: 1.2rem; margin-top: 0.2rem;">
+          <li>Correcting data entry mistakes (e.g. fixing misspelled customer names, email typos).</li>
+          <li>Attributes where history has no business reporting value (e.g. updating mobile phone numbers).</li>
+        </ul>
+      </div>
+
+      <p style="font-weight: 600; margin-top: 1rem; color: #fff;">SCD Type 1: Before & After Example</p>
+      <p style="font-size: 0.88rem; color: var(--text-muted);">Customer 501 changes phone and city from Dallas to Fort Worth. Old values are replaced directly.</p>
+      <table class="custom-table">
+        <tr>
+          <th>State</th>
+          <th>CustomerID</th>
+          <th>CustomerName</th>
+          <th>CustomerCity</th>
+          <th>CustomerPhone</th>
+          <th>UpdatedAt</th>
+        </tr>
+        <tr>
+          <td><span class="highlight-pill" style="background: rgba(251, 113, 133, 0.2); color: #fb7185;">BEFORE</span></td>
+          <td>501</td>
+          <td>John Doe</td>
+          <td>Dallas</td>
+          <td>555-0100</td>
+          <td>2026-01-01 08:00:00</td>
+        </tr>
+        <tr>
+          <td><span class="highlight-pill" style="background: rgba(52, 211, 153, 0.2); color: #34d399;">AFTER</span></td>
+          <td>501</td>
+          <td>John Doe</td>
+          <td><strong>Fort Worth</strong></td>
+          <td><strong>555-0199</strong></td>
+          <td><strong>2026-11-20 09:15:00</strong> (Updated!)</td>
+        </tr>
+      </table>
+
+      <!-- SCD 1: SQL -->
+      <h4 style="color: #fff; margin-top: 1.2rem; font-size: 0.95rem;">2. SQL Implementation (SCD Type 1)</h4>
+      <p style="font-size: 0.86rem; color: var(--text-muted);">Matches on primary key (<code>CustomerID</code>). If matched, updates columns and audit timestamp; if not matched, inserts the brand new row.</p>
       <pre><code class="language-sql"><span class="code-badge">SQL (SCD Type 1)</span>
+-- Target Table: silver.dim_customer
+-- Staging Table: incoming_customers
+
 MERGE INTO silver.dim_customer AS target
 USING incoming_customers AS source
 ON target.CustomerID = source.CustomerID
-WHEN MATCHED THEN
-  UPDATE SET target.CustomerCity = source.CustomerCity,
-             target.CustomerPhone = source.CustomerPhone,
-             target.UpdatedAt = current_timestamp()
-WHEN NOT MATCHED THEN
-  INSERT *;</code></pre>
 
+-- When record exists and attributes changed -> OVERWRITE IN PLACE
+WHEN MATCHED AND (
+    target.CustomerCity != source.CustomerCity OR 
+    target.CustomerPhone != source.CustomerPhone
+) THEN
+  UPDATE SET 
+    target.CustomerCity  = source.CustomerCity,
+    target.CustomerPhone = source.CustomerPhone,
+    target.UpdatedAt     = current_timestamp()
+
+-- When brand new customer arrives -> INSERT
+WHEN NOT MATCHED THEN
+  INSERT (CustomerID, CustomerName, CustomerCity, CustomerPhone, UpdatedAt)
+  VALUES (source.CustomerID, source.CustomerName, source.CustomerCity, source.CustomerPhone, current_timestamp());</code></pre>
+
+      <!-- SCD 1: PySpark -->
+      <h4 style="color: #fff; margin-top: 1.2rem; font-size: 0.95rem;">3. PySpark Implementation (SCD Type 1)</h4>
       <pre><code class="language-python"><span class="code-badge">PySpark (SCD Type 1)</span>
 from delta.tables import DeltaTable
+from pyspark.sql.functions import current_timestamp
 
-deltaTable = DeltaTable.forName(spark, "silver.dim_customer")
+# Step 1: Reference the Delta table
+target_table = DeltaTable.forName(spark, "silver.dim_customer")
+df_incoming  = spark.table("incoming_customers")
 
-deltaTable.alias("target").merge(
+# Step 2: Execute DeltaTable merge
+target_table.alias("target").merge(
     df_incoming.alias("source"),
     "target.CustomerID = source.CustomerID"
-).whenMatchedUpdate(set={
-    "CustomerCity": "source.CustomerCity",
-    "CustomerPhone": "source.CustomerPhone",
-    "UpdatedAt": "current_timestamp()"
-}).whenNotMatchedInsertAll().execute()</code></pre>
+).whenMatchedUpdate(
+    condition="target.CustomerCity != source.CustomerCity OR target.CustomerPhone != source.CustomerPhone",
+    set={
+        "CustomerCity": "source.CustomerCity",
+        "CustomerPhone": "source.CustomerPhone",
+        "UpdatedAt": "current_timestamp()"
+    }
+).whenNotMatchedInsert(
+    values={
+        "CustomerID": "source.CustomerID",
+        "CustomerName": "source.CustomerName",
+        "CustomerCity": "source.CustomerCity",
+        "CustomerPhone": "source.CustomerPhone",
+        "UpdatedAt": "current_timestamp()"
+    }
+).execute()
 
-      <h3 style="color: var(--accent-purple); margin-top: 1.5rem;">2. SCD Type 2 Implementation (Full History)</h3>
-      <p>Standard SCD 2 pattern: Expire old active record and insert new active record.</p>
+print("SCD Type 1 merge completed successfully!")</code></pre>
 
-      <pre><code class="language-sql"><span class="code-badge">SQL (SCD Type 2 Merge)</span>
--- Step 1: Merge to close current active record when an update occurs
+      <hr style="border: none; border-top: 1px solid var(--border-color); margin: 2rem 0;">
+
+      <!-- ======================================================== -->
+      <!-- PART B: SCD TYPE 2 DEEP DIVE -->
+      <!-- ======================================================== -->
+      <h3 style="color: var(--accent-purple); font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+        <span>🟣 Part B: SCD Type 2 (Full History Tracking)</span>
+      </h3>
+
+      <div class="key-point">
+        <strong>1. What is SCD Type 2 in Simple Words?</strong>
+        <br>SCD Type 2 <strong>preserves the complete historical audit trail</strong> of changes over time. Instead of overwriting old records, it marks the old record as inactive/expired and <strong>inserts a brand new active record</strong>.
+        <br><br>
+        <strong>The 3 Special Audit Columns Required:</strong>
+        <ol style="margin-left: 1.2rem; margin-top: 0.2rem;">
+          <li><code>StartDate</code> / <code>ValidFrom</code>: Date or timestamp when this version became active.</li>
+          <li><code>EndDate</code> / <code>ValidTo</code>: Date or timestamp when this version was superseded (<code>NULL</code> or <code>'9999-12-31'</code> for the current active row).</li>
+          <li><code>IsCurrent</code>: Boolean flag (<code>true</code> for the active version, <code>false</code> for historical versions).</li>
+        </ol>
+      </div>
+
+      <p style="font-weight: 600; margin-top: 1rem; color: #fff;">SCD Type 2: Before & After Example</p>
+      <p style="font-size: 0.88rem; color: var(--text-muted);">Customer 501 moves to Fort Worth on 2026-11-20. The Dallas record is closed; a new Fort Worth record is created.</p>
+      <table class="custom-table">
+        <tr>
+          <th>State</th>
+          <th>CustomerID</th>
+          <th>CustomerName</th>
+          <th>CustomerCity</th>
+          <th>StartDate</th>
+          <th>EndDate</th>
+          <th>IsCurrent</th>
+        </tr>
+        <tr>
+          <td><span class="highlight-pill" style="background: rgba(251, 113, 133, 0.2); color: #fb7185;">BEFORE</span></td>
+          <td>501</td>
+          <td>John Doe</td>
+          <td>Dallas</td>
+          <td>2026-01-01</td>
+          <td>NULL</td>
+          <td><span style="color: #34d399; font-weight: 600;">true</span></td>
+        </tr>
+        <tr>
+          <td rowspan="2"><span class="highlight-pill" style="background: rgba(52, 211, 153, 0.2); color: #34d399;">AFTER</span></td>
+          <td>501</td>
+          <td>John Doe</td>
+          <td>Dallas</td>
+          <td>2026-01-01</td>
+          <td><span style="color: #fb7185; font-weight: 600;">2026-11-20</span> (Closed)</td>
+          <td><span style="color: #fb7185; font-weight: 600;">false</span></td>
+        </tr>
+        <tr>
+          <td>501</td>
+          <td>John Doe</td>
+          <td><strong>Fort Worth</strong></td>
+          <td><strong>2026-11-20</strong> (New)</td>
+          <td><strong>NULL</strong></td>
+          <td><span style="color: #34d399; font-weight: 600;">true</span></td>
+        </tr>
+      </table>
+
+      <div class="alert-box">
+        <strong>⚠️ The Technical Problem in Delta Lake:</strong>
+        <br>A standard SQL <code>MERGE</code> statement can only perform <strong>ONE</strong> action (either an <code>UPDATE</code> or an <code>INSERT</code>) on a matched row. But for an SCD 2 update, we must perform <strong>TWO</strong> actions at the same time:
+        <ol style="margin-left: 1.2rem; margin-top: 0.3rem;">
+          <li><strong>UPDATE:</strong> Close the existing active row (set <code>EndDate = current_date()</code>, <code>IsCurrent = false</code>).</li>
+          <li><strong>INSERT:</strong> Insert a new row (with new values, <code>StartDate = current_date()</code>, <code>EndDate = NULL</code>, <code>IsCurrent = true</code>).</li>
+        </ol>
+      </div>
+
+      <!-- SCD 2: SQL The UNION ALL NULL Trick -->
+      <h4 style="color: #fff; margin-top: 1.4rem; font-size: 0.95rem;">2. SQL Implementation (The "UNION ALL NULL" Merge Trick)</h4>
+      <p style="font-size: 0.86rem; color: var(--text-muted);">
+        <strong>How it works:</strong> We construct our source by unioning two streams:
+        <br>• <strong>Stream 1 (Real Key):</strong> Uses real <code>CustomerID</code> as <code>merge_key</code> to match and <strong>EXPIRE</strong> the old row.
+        <br>• <strong>Stream 2 (NULL Key):</strong> Sets <code>merge_key = NULL</code> for changed rows. Because a NULL key never matches, it falls through to <code>WHEN NOT MATCHED</code> and <strong>INSERTS</strong> the new version!
+      </p>
+
+      <pre><code class="language-sql"><span class="code-badge">SQL (SCD Type 2 - The UNION ALL NULL Trick)</span>
+-- Target Table: silver.dim_customer_scd2
+-- Source Staging: incoming_customers
+
 MERGE INTO silver.dim_customer_scd2 AS target
 USING (
-  SELECT CustomerID as merge_key, * FROM incoming_customers
+  -- STREAM 1: Real CustomerID for MATCHING (Used to EXPIRE old active records)
+  SELECT 
+    CustomerID AS merge_key, 
+    CustomerID, 
+    CustomerName, 
+    CustomerCity, 
+    CustomerPhone
+  FROM incoming_customers
+  
   UNION ALL
-  -- Dummy null key to force an INSERT for new versions
-  SELECT NULL as merge_key, * FROM incoming_customers
+  
+  -- STREAM 2: NULL merge_key for NON-MATCHING (Used to INSERT new versions)
+  -- Only include records that have genuinely changed or are brand new
+  SELECT 
+    NULL AS merge_key, 
+    src.CustomerID, 
+    src.CustomerName, 
+    src.CustomerCity, 
+    src.CustomerPhone
+  FROM incoming_customers src
+  JOIN silver.dim_customer_scd2 tgt 
+    ON src.CustomerID = tgt.CustomerID 
+   AND tgt.IsCurrent = true
+  WHERE (src.CustomerCity != tgt.CustomerCity OR src.CustomerPhone != tgt.CustomerPhone)
 ) AS source
-ON target.CustomerID = source.merge_key AND target.IsCurrent = true
--- Close old active row
-WHEN MATCHED AND (target.CustomerCity <> source.CustomerCity) THEN
-  UPDATE SET target.EndDate = current_date(),
-             target.IsCurrent = false
--- Insert new version
+
+ON target.CustomerID = source.merge_key 
+   AND target.IsCurrent = true
+
+-- ACTION 1: Old active record matches -> EXPIRE IT
+WHEN MATCHED AND (
+    target.CustomerCity != source.CustomerCity OR 
+    target.CustomerPhone != source.CustomerPhone
+) THEN
+  UPDATE SET 
+    target.EndDate   = current_date(),
+    target.IsCurrent = false
+
+-- ACTION 2: No match (Brand new customer OR Stream 2 NULL rows) -> INSERT NEW ACTIVE RECORD
 WHEN NOT MATCHED THEN
-  INSERT (CustomerID, CustomerName, CustomerCity, StartDate, EndDate, IsCurrent)
-  VALUES (source.CustomerID, source.CustomerName, source.CustomerCity, current_date(), NULL, true);</code></pre>
+  INSERT (
+    CustomerID,
+    CustomerName,
+    CustomerCity,
+    CustomerPhone,
+    StartDate,
+    EndDate,
+    IsCurrent
+  )
+  VALUES (
+    source.CustomerID,
+    source.CustomerName,
+    source.CustomerCity,
+    source.CustomerPhone,
+    current_date(),  -- StartDate: today
+    NULL,            -- EndDate: open/null
+    true             -- IsCurrent: active
+  );</code></pre>
+
+      <!-- SCD 2: PySpark Clean 3-Step Process -->
+      <h4 style="color: #fff; margin-top: 1.4rem; font-size: 0.95rem;">3. PySpark Implementation (Clean 3-Step Process — RECOMMENDED)</h4>
+      <p style="font-size: 0.86rem; color: var(--text-muted);">
+        <strong>Why this is the industry-favorite:</strong> Instead of confusing UNION NULL tricks, this separates the logic into 3 clean, highly readable, production-grade steps with full Surrogate Key (<code>CustomerSK</code>) generation:
+      </p>
+
+      <pre><code class="language-python"><span class="code-badge">PySpark (SCD Type 2 — Clean 3-Step Process)</span>
+from delta.tables import DeltaTable
+from pyspark.sql.functions import col, lit, to_date, row_number
+from pyspark.sql.window import Window
+
+today_date = to_date(lit("2026-03-15"))
+delta_scd2 = DeltaTable.forPath(spark, scd2_path)
+active_target_df = spark.read.format("delta").load(scd2_path).filter(col("IsCurrent") == True)
+
+# -----------------------------------------------------------------------------
+# STEP 1: Detect Changed Records (Active Target City != Incoming City)
+# -----------------------------------------------------------------------------
+df_joined = df_scd2_incoming.alias("inc").join(
+    active_target_df.alias("tgt"),
+    on="CustomerID",
+    how="left"
+)
+
+# Extract records that need to be closed out
+rows_to_expire = df_joined.filter(
+    col("tgt.CustomerID").isNotNull() & (col("inc.City") != col("tgt.City"))
+).select("tgt.CustomerSK")
+
+# -----------------------------------------------------------------------------
+# STEP 2: Expire Historical Records in Delta Table (Close Out Old Version)
+# -----------------------------------------------------------------------------
+delta_scd2.alias("tgt").merge(
+    source=rows_to_expire.alias("exp"),
+    condition="tgt.CustomerSK = exp.CustomerSK"
+).whenMatchedUpdate(set={
+    "EffectiveEndDate": today_date,
+    "IsCurrent": lit(False)
+}).execute()
+
+# -----------------------------------------------------------------------------
+# STEP 3: Insert New Active Versions (Both New Customers + Updated Versions)
+# -----------------------------------------------------------------------------
+max_sk = spark.read.format("delta").load(scd2_path).agg({"CustomerSK": "max"}).collect()[0][0] or 0
+w_sk = Window.orderBy("CustomerID")
+
+rows_to_insert = df_joined.filter(
+    col("tgt.CustomerID").isNull() | (col("inc.City") != col("tgt.City"))
+).select(
+    "inc.CustomerID",
+    "inc.FullName",
+    "inc.City",
+    "inc.State"
+).withColumn("CustomerSK", (row_number().over(w_sk) + lit(max_sk)).cast("long")) \
+ .withColumn("EffectiveStartDate", today_date) \
+ .withColumn("EffectiveEndDate", to_date(lit("9999-12-31"))) \
+ .withColumn("IsCurrent", lit(True))
+
+# Append new active rows directly to Delta table
+rows_to_insert.write.format("delta").mode("append").save(scd2_path)
+
+print("SCD Type 2 executed successfully via clean 3-step PySpark!")</code></pre>
+
+      <!-- DLT Alternative -->
+      <div class="alert-box" style="margin-top: 1.5rem;">
+        <strong>🚀 Modern Alternative: Delta Live Tables (DLT) Declarative Syntax</strong>
+        <br>In Databricks Delta Live Tables, you don't even need to write manual MERGE queries! You simply declare:
+        <pre><code class="language-python">import dlt
+
+dlt.create_streaming_table("silver_customer_dim_scd2")
+
+dlt.apply_changes(
+    target = "silver_customer_dim_scd2",
+    source = "bronze_customers_stream",
+    keys = ["CustomerID"],
+    sequence_by = "LastModifiedDate",
+    stored_as_scd_type = "2"   # Automatically generates __START_AT and __END_AT columns!
+)</code></pre>
+      </div>
+
+      <!-- Decision Matrix -->
+      <h4 style="color: #fff; margin-top: 1.5rem; font-size: 0.95rem;">4. Summary Comparison: SCD Type 1 vs SCD Type 2</h4>
+      <table class="custom-table">
+        <tr>
+          <th>Feature</th>
+          <th>SCD Type 1</th>
+          <th>SCD Type 2</th>
+        </tr>
+        <tr>
+          <td><strong>History Preserved?</strong></td>
+          <td>No (Overwrites existing row)</td>
+          <td>Yes (Keeps every historical version)</td>
+        </tr>
+        <tr>
+          <td><strong>Audit Columns</strong></td>
+          <td><code>UpdatedAt</code> / <code>IngestedAt</code></td>
+          <td><code>StartDate</code>, <code>EndDate</code>, <code>IsCurrent</code></td>
+        </tr>
+        <tr>
+          <td><strong>Table Size Impact</strong></td>
+          <td>Low (Constant row count per entity)</td>
+          <td>High (Rows grow with every update)</td>
+        </tr>
+        <tr>
+          <td><strong>Primary Use Case</strong></td>
+          <td>Correcting typos, contact numbers, email fixes</td>
+          <td>Regulatory compliance, tracking address/tier changes over time</td>
+        </tr>
+        <tr>
+          <td><strong>Querying Active Data</strong></td>
+          <td><code>SELECT * FROM dim_customer</code></td>
+          <td><code>SELECT * FROM dim_customer WHERE IsCurrent = true</code></td>
+        </tr>
+      </table>
     </section>
 
     <!-- Q11: DATA QUALITY (DQ) CHECKS -->
@@ -1061,6 +1505,288 @@ df_simple_dedup = df_claims.sort(col("LastModifiedDate").desc()).dropDuplicates(
       </div>
       <div class="key-point">
         <strong>4. ADF Metadata-Driven Sync:</strong> Managed 50+ tables using Azure SQL metadata table (<code>[dbo].[IngestionMetadata]</code>) driving Full vs. Incremental watermark loads automatically.
+      </div>
+    </section>
+
+    <!-- Q16: FACT, DIMENSION TABLES & STAR SCHEMA -->
+    <section id="q16" class="q-card">
+      <div class="q-header">
+        <h2 class="q-title"><span class="q-num-pill">16</span> Fact & Dimension Tables & Star Schema (Insurance Example)</h2>
+        <div class="tag-container">
+          <span class="tag green">Data Modeling</span>
+          <span class="tag purple">Kimball Architecture</span>
+          <span class="tag amber">Power BI</span>
+        </div>
+      </div>
+      <p>Dimensional modeling (Kimball methodology) is the foundation of data warehousing, lakehouses, and business intelligence. Here is how <strong>Fact tables</strong>, <strong>Dimension tables</strong>, and <strong>Star Schemas</strong> work in plain English.</p>
+
+      <!-- 1. WHAT IS FACT TABLE -->
+      <div class="key-point">
+        <strong>1. What is a Fact Table in Simple Words?</strong>
+        <br>A Fact table records the <strong>numerical measurements and metrics of a business event or transaction</strong>.
+        <br>It answers the question: <strong>"What happened and how much?"</strong> (e.g. A claim of $15,000 was submitted, taking 6 days to settle).
+        <br><br>
+        <strong>Key Characteristics of Fact Tables:</strong>
+        <ul style="margin-left: 1.2rem; margin-top: 0.2rem;">
+          <li><strong>Tall and Narrow:</strong> Millions or billions of rows, but relatively few columns.</li>
+          <li><strong>Contains Foreign Keys (FKs):</strong> IDs pointing to surrounding dimension tables (e.g., <code>CustomerID</code>, <code>PolicyID</code>, <code>AgentID</code>, <code>DateKey</code>).</li>
+          <li><strong>Contains Additive/Numeric Measures:</strong> Numbers that can be summed, averaged, or counted (e.g., <code>ClaimAmount</code>, <code>SettledAmount</code>, <code>SettlementDays</code>).</li>
+        </ul>
+      </div>
+
+      <!-- 2. WHAT IS DIMENSION TABLE -->
+      <div class="key-point">
+        <strong>2. What is a Dimension Table in Simple Words?</strong>
+        <br>A Dimension table provides the <strong>descriptive context and attributes</strong> surrounding the business event.
+        <br>It answers the questions: <strong>"Who, where, what, when, and why?"</strong> (e.g. Who was the customer? Where do they live? Which agent sold the policy? What coverage type was it?).
+        <br><br>
+        <strong>Key Characteristics of Dimension Tables:</strong>
+        <ul style="margin-left: 1.2rem; margin-top: 0.2rem;">
+          <li><strong>Short and Wide:</strong> Fewer rows (thousands to hundreds of thousands), but many descriptive text columns.</li>
+          <li><strong>Contains Primary Keys (PKs):</strong> Unique entity identifiers (e.g. <code>CustomerID</code>, <code>CoverageCode</code>).</li>
+          <li><strong>Used for Slicing, Dicing & Filtering:</strong> Provides the labels for dropdowns, chart axes, and filters in Power BI (e.g., filter by <code>CustomerCity = 'Dallas'</code> or slice by <code>AgentRegion = 'North'</code>).</li>
+        </ul>
+      </div>
+
+      <!-- 3. STAR SCHEMA VISUAL -->
+      <h3 style="color: #fff; margin-top: 1.5rem; font-size: 1.1rem;">3. Star Schema Architecture (Insurance Claims Example)</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted);">In a <strong>Star Schema</strong>, a central Fact table is directly connected to surrounding Dimension tables with 1-to-many relationships, forming the shape of a star.</p>
+
+      <!-- Interactive, Responsive Star Schema Visual Diagram -->
+      <div class="star-schema-container">
+        <!-- Top Dimension: Customer -->
+        <div class="schema-row">
+          <div class="schema-card dim-card">
+            <div class="schema-card-header">
+              <span>dim_customer</span>
+              <span class="card-badge">Dimension</span>
+            </div>
+            <ul class="schema-cols">
+              <li><span class="pk-badge">PK</span> CustomerID</li>
+              <li>FullName</li>
+              <li>CustomerCity</li>
+              <li>State, ZipCode</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Vertical Connector (Top to Center) -->
+        <div class="schema-connector-v">
+          <span class="cardinality">1</span>
+          <div class="v-line"></div>
+          <span class="cardinality">*</span>
+        </div>
+
+        <!-- Middle Row: Agent - Fact Claim - Coverage -->
+        <div class="schema-row">
+          <!-- Left Dimension: Agent -->
+          <div class="schema-card dim-card">
+            <div class="schema-card-header">
+              <span>dim_agent</span>
+              <span class="card-badge">Dimension</span>
+            </div>
+            <ul class="schema-cols">
+              <li><span class="pk-badge">PK</span> AgentID</li>
+              <li>AgentName</li>
+              <li>Region (North/South)</li>
+              <li>BranchName</li>
+            </ul>
+          </div>
+
+          <!-- Horizontal Connector (Left to Center) -->
+          <div class="schema-connector-h">
+            <span class="cardinality">1</span>
+            <div class="h-line"></div>
+            <span class="cardinality">*</span>
+          </div>
+
+          <!-- Central Fact Table -->
+          <div class="schema-card fact-card">
+            <div class="schema-card-header">
+              <span style="color: #fef08a; font-weight: 800;">⭐ fct_claim</span>
+              <span class="card-badge fact-badge">Central Fact</span>
+            </div>
+            <ul class="schema-cols">
+              <li><span class="pk-badge">PK</span> ClaimID</li>
+              <li><span class="fk-badge">FK</span> CustomerID</li>
+              <li><span class="fk-badge">FK</span> AgentID</li>
+              <li><span class="fk-badge">FK</span> CoverageCode</li>
+              <li><span class="fk-badge">FK</span> DateKey</li>
+              <li class="measure-col">💰 ClaimAmount (Measure)</li>
+              <li class="measure-col">💰 SettledAmount (Measure)</li>
+              <li class="measure-col">⏱️ SettlementDays (Measure)</li>
+            </ul>
+          </div>
+
+          <!-- Horizontal Connector (Center to Right) -->
+          <div class="schema-connector-h">
+            <span class="cardinality">*</span>
+            <div class="h-line"></div>
+            <span class="cardinality">1</span>
+          </div>
+
+          <!-- Right Dimension: Coverage -->
+          <div class="schema-card dim-card">
+            <div class="schema-card-header">
+              <span>dim_coverage</span>
+              <span class="card-badge">Dimension</span>
+            </div>
+            <ul class="schema-cols">
+              <li><span class="pk-badge">PK</span> CoverageCode</li>
+              <li>CoverageName</li>
+              <li>Category (Auto/Home)</li>
+              <li>Description</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Vertical Connector (Center to Bottom) -->
+        <div class="schema-connector-v">
+          <span class="cardinality">*</span>
+          <div class="v-line"></div>
+          <span class="cardinality">1</span>
+        </div>
+
+        <!-- Bottom Dimension: Date -->
+        <div class="schema-row">
+          <div class="schema-card dim-card">
+            <div class="schema-card-header">
+              <span>dim_date</span>
+              <span class="card-badge">Dimension</span>
+            </div>
+            <ul class="schema-cols">
+              <li><span class="pk-badge">PK</span> DateKey (e.g. 20261120)</li>
+              <li>FullDate (2026-11-20)</li>
+              <li>MonthName, Quarter, Year</li>
+              <li>IsWeekend, FiscalQuarter</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. REAL CONCRETE TABLE EXAMPLES -->
+      <h3 style="color: #fff; margin-top: 1.5rem; font-size: 1.1rem;">4. Concrete Tables in Our Claims Project</h3>
+
+      <p style="font-weight: 600; color: var(--accent-blue); margin-top: 0.8rem;">Central Fact Table: <code>gold.fct_claim</code></p>
+      <table class="custom-table">
+        <tr>
+          <th>ClaimID (PK)</th>
+          <th>CustomerID (FK)</th>
+          <th>AgentID (FK)</th>
+          <th>CoverageCode (FK)</th>
+          <th>DateKey (FK)</th>
+          <th>ClaimAmount ($)</th>
+          <th>SettledAmount ($)</th>
+          <th>SettlementDays</th>
+        </tr>
+        <tr>
+          <td>1001</td>
+          <td>501</td>
+          <td>A-201</td>
+          <td>AUTO_FULL</td>
+          <td>20261120</td>
+          <td>12500.00</td>
+          <td>11800.00</td>
+          <td>5</td>
+        </tr>
+        <tr>
+          <td>1002</td>
+          <td>502</td>
+          <td>A-305</td>
+          <td>HOME_PREM</td>
+          <td>20261121</td>
+          <td>45000.00</td>
+          <td>42000.00</td>
+          <td>14</td>
+        </tr>
+      </table>
+
+      <p style="font-weight: 600; color: var(--accent-purple); margin-top: 1rem;">Surrounding Dimension Table: <code>gold.dim_customer</code></p>
+      <table class="custom-table">
+        <tr>
+          <th>CustomerID (PK)</th>
+          <th>FullName</th>
+          <th>CustomerCity</th>
+          <th>State</th>
+          <th>Email</th>
+        </tr>
+        <tr>
+          <td>501</td>
+          <td>John Doe</td>
+          <td>Dallas</td>
+          <td>TX</td>
+          <td>john.doe@example.com</td>
+        </tr>
+        <tr>
+          <td>502</td>
+          <td>Alice Smith</td>
+          <td>Miami</td>
+          <td>FL</td>
+          <td>alice.smith@example.com</td>
+        </tr>
+      </table>
+
+      <!-- 5. ANALYTICAL SQL QUERY -->
+      <h3 style="color: #fff; margin-top: 1.5rem; font-size: 1.1rem;">5. Why Star Schema Makes Analytics Fast & Simple (SQL Example)</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted);">Because all dimensions connect directly to the central fact table, BI tools like Power BI can answer complex executive questions with simple, fast 1-hop joins:</p>
+
+      <pre><code class="language-sql"><span class="code-badge">SQL (Star Schema Executive KPI Query)</span>
+-- Executive Question: "What is the Total Settled Claims & Average Settlement Time by Agent Region and Coverage Category?"
+SELECT 
+    a.Region               AS AgentRegion,
+    cov.Category           AS CoverageCategory,
+    d.Year                 AS IncidentYear,
+    COUNT(f.ClaimID)       AS TotalClaimsCount,
+    SUM(f.ClaimAmount)     AS TotalClaimedAmount,
+    SUM(f.SettledAmount)   AS TotalSettledAmount,
+    ROUND(AVG(f.SettlementDays), 1) AS AvgSettlementDays
+FROM gold.fct_claim f
+JOIN gold.dim_agent a    ON f.AgentID = a.AgentID
+JOIN gold.dim_coverage cov ON f.CoverageCode = cov.CoverageCode
+JOIN gold.dim_date d     ON f.DateKey = d.DateKey
+GROUP BY a.Region, cov.Category, d.Year
+ORDER BY TotalSettledAmount DESC;</code></pre>
+
+      <!-- 6. STAR SCHEMA VS SNOWFLAKE VS OBT -->
+      <h3 style="color: #fff; margin-top: 1.5rem; font-size: 1.1rem;">6. Comparison Matrix: Star Schema vs. Snowflake vs. One Big Table (OBT)</h3>
+      <table class="custom-table">
+        <tr>
+          <th>Architecture</th>
+          <th>How Dimensions Look</th>
+          <th>Pros</th>
+          <th>Cons</th>
+          <th>Best Used For</th>
+        </tr>
+        <tr>
+          <td><strong>Star Schema</strong></td>
+          <td><strong>De-normalized</strong> (Flat dimensions directly connected to Fact)</td>
+          <td>Fastest queries in Power BI; simplest SQL joins; business user friendly</td>
+          <td>Slight data redundancy in dimensions (e.g. repeating State for City)</td>
+          <td><span class="highlight-pill" style="background: rgba(52, 211, 153, 0.2); color: #34d399;">Enterprise Gold Marts & Power BI</span></td>
+        </tr>
+        <tr>
+          <td><strong>Snowflake Schema</strong></td>
+          <td><strong>Normalized</strong> (Dimensions split into sub-dimensions, e.g. Customer $\to$ City $\to$ State)</td>
+          <td>Zero data redundancy; saves storage space</td>
+          <td>Complex multi-table joins; slower query performance in BI tools</td>
+          <td>Legacy On-Prem Data Warehouses with strict storage limits</td>
+        </tr>
+        <tr>
+          <td><strong>One Big Table (OBT)</strong></td>
+          <td><strong>Fully Flattened</strong> (1 massive table with all facts and dimensions merged)</td>
+          <td>Zero joins required; maximum raw scan speed on cloud engines</td>
+          <td>Massive storage duplication; painful updates (SCD updates require rewriting gigabytes)</td>
+          <td>ClickHouse, Databricks Serverless for ad-hoc exploration, or ML feature stores</td>
+        </tr>
+      </table>
+
+      <!-- 7. INTERVIEW SCRIPT -->
+      <div class="script-box">
+        <div class="script-box-header">💬 How to explain this in an interview</div>
+        <div class="script-text">
+          "In our Gold layer, we modeled our data using a <strong>Star Schema</strong> designed for our Power BI reporting. At the center is our fact table, <code>fct_claim</code>, which holds quantitative metrics like <code>ClaimAmount</code>, <code>SettledAmount</code>, and <code>SettlementDays</code>, alongside foreign keys. Radiating out are de-normalized dimension tables like <code>dim_customer</code>, <code>dim_agent</code>, <code>dim_coverage</code>, and <code>dim_date</code>.<br><br>
+          We deliberately chose a Star Schema over a Snowflake schema because de-normalized dimensions eliminate complex multi-hop joins, allowing Power BI's in-memory engine to run executive aggregations in milliseconds."
+        </div>
       </div>
     </section>
 
