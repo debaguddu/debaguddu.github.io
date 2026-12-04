@@ -563,9 +563,11 @@
 
     /* Responsive */
     @media (max-width: 900px) {
-      body { flex-direction: column; }
-      #sidebar { width: 100%; position: relative; height: auto; }
-      #main-content { margin-left: 0; padding: 1.5rem; }
+      body { flex-direction: column; overflow-x: hidden; }
+      #sidebar { width: 100%; position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border-color); }
+      #main-content { margin-left: 0; padding: 1.25rem; max-width: 100%; }
+      .q-card { padding: 1.25rem; overflow-x: auto; }
+      .custom-table { display: block; overflow-x: auto; white-space: nowrap; }
     }
   </style>
 </head>

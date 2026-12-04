@@ -245,8 +245,15 @@
       z-index: 150;
     }
     @media (max-width: 720px) {
+      .topbar { padding: 0.65rem 1rem; }
+      .cat-bar { padding: 0.5rem 1rem; }
+      .cat-inner { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .cat-inner::-webkit-scrollbar { display: none; }
       .search-input { width: 100%; }
+      .q-card { padding: 1.05rem 1.1rem; }
+      .hero-intro { padding: 1.35rem 1.2rem; }
       .proj-grid { grid-template-columns: 1fr; }
+      .topic-section { scroll-margin-top: 195px; }
     }
   </style>
 </head>
