@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Debaranjan Behera - Technical Architect Resume</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 14mm 14mm 14mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      font-size: 9.4pt;
+      line-height: 1.45;
+    }
+    a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid #1e3a8a;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      gap: 16px;
+    }
+    .header-left {
+      flex: 1;
+    }
+    .name {
+      font-size: 21pt;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+    }
+    .role {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #1d4ed8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 3px;
+      margin-bottom: 7px;
+    }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 8.5pt;
+      color: #334155;
+    }
+    .contact-row span strong {
+      color: #0f172a;
+    }
+    .photo {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 2.5px solid #1e3a8a;
+      flex-shrink: 0;
+    }
+
+    /* Two-column layout */
+    .layout {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .sidebar {
+      width: 31%;
+      flex-shrink: 0;
+    }
+    .main {
+      width: 69%;
+    }
+
+    /* Section Titles */
+    .sec-title {
+      font-size: 9.5pt;
+      font-weight: 800;
+      color: #1e3a8a;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+      margin-top: 12px;
+    }
+    .sec-title:first-child {
+      margin-top: 0;
+    }
+
+    /* Sidebar Skills */
+    .skill-group {
+      margin-bottom: 9px;
+    }
+    .skill-group-name {
+      font-size: 8.2pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .skill-pill {
+      font-size: 7.8pt;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .edu-item {
+      margin-bottom: 8px;
+    }
+    .edu-deg {
+      font-weight: 700;
+      font-size: 8.6pt;
+      color: #0f172a;
+    }
+    .edu-school {
+      font-size: 8.2pt;
+      color: #475569;
+    }
+    .edu-meta {
+      font-size: 7.8pt;
+      color: #64748b;
+    }
+
+    .lang-list {
+      font-size: 8.4pt;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    /* Summary */
+    .summary {
+      font-size: 9pt;
+      color: #334155;
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    /* Experience */
+    .job {
+      margin-bottom: 11px;
+      page-break-inside: avoid;
+    }
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .job-title {
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .job-company {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin-bottom: 3px;
+    }
+    .job-date {
+      font-size: 8.2pt;
+      font-weight: 600;
+      color: #475569;
+      white-space: nowrap;
+    }
+    ul.bullets {
+      padding-left: 15px;
+      margin-top: 2px;
+    }
+    ul.bullets li {
+      margin-bottom: 3.5px;
+      font-size: 8.75pt;
+      color: #334155;
+    }
+    ul.bullets li strong {
+      color: #0f172a;
+    }
+    .tech-line {
+      font-size: 7.9pt;
+      color: #475569;
+      margin-top: 3px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-left">
+      <div class="name">DEBARANJAN BEHERA</div>
+      <div class="role">Technical Architect &bull; Cloud &amp; Data Engineering</div>
+      <div class="contact-row">
+        <span><strong>Phone:</strong> +91 7032661711</span>
+        <span><strong>Email:</strong> debaranjanb1991@gmail.com</span>
+        <span><strong>Location:</strong> Bengaluru, India</span>
+        <span><strong>Experience:</strong> 12+ Years</span>
+      </div>
+      <div class="contact-row" style="margin-top: 3px;">
+        <span><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/debaranjan-behera-23b0a418/">linkedin.com/in/debaranjan-behera-23b0a418</a></span>
+        <span><strong>GitHub:</strong> <a href="https://github.com/debaguddu">github.com/debaguddu</a></span>
+        <span><strong>Portfolio:</strong> <a href="https://debaguddu.github.io/">debaguddu.github.io</a></span>
+      </div>
+    </div>
+    <img class="photo" src="Debaranjan_Photo.jpg" alt="Debaranjan Behera" />
+  </div>
+
+  <div class="layout">
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+      <div class="sec-title">Key Skills</div>
+
+      <div class="skill-group">
+        <div class="skill-group-name">Azure Data Platform</div>
+        <div class="skill-list">
+          <span class="skill-pill">Azure Data Factory</span>
+          <span class="skill-pill">Azure Databricks</span>
+          <span class="skill-pill">Azure Data Lake</span>
+          <span class="skill-pill">Unity Catalog</span>
+          <span class="skill-pill">Delta Lake</span>
+          <span class="skill-pill">Azure SQL</span>
+          <span class="skill-pill">Log Analytics</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-name">AWS &amp; Multi-Cloud</div>
+        <div class="skill-list">
+          <span class="skill-pill">AWS Lambda</span>
+          <span class="skill-pill">AWS Glue &amp; Catalog</span>
+          <span class="skill-pill">S3 &amp; S3 Tables</span>
+          <span class="skill-pill">DynamoDB</span>
+          <span class="skill-pill">AWS ECR</span>
+          <span class="skill-pill">Apache Beam / GCP</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-name">Languages &amp; Analytics</div>
+        <div class="skill-list">
+          <span class="skill-pill">PySpark</span>
+          <span class="skill-pill">Python (.whl)</span>
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">KQL</span>
+          <span class="skill-pill">Power BI</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-name">DevOps &amp; AI Tooling</div>
+        <div class="skill-list">
+          <span class="skill-pill">Azure DevOps CI/CD</span>
+          <span class="skill-pill">Git Enterprise / Monorepo</span>
+          <span class="skill-pill">Hub &amp; Spoke Deploy</span>
+          <span class="skill-pill">Claude Code</span>
+          <span class="skill-pill">Kiro</span>
+          <span class="skill-pill">Serverless</span>
+        </div>
+      </div>
+
+      <div class="sec-title">Education</div>
+      <div class="edu-item">
+        <div class="edu-deg">B.Tech / B.E. | Electronics</div>
+        <div class="edu-school">Siksha O Anusandhan University, Bhubaneswar</div>
+        <div class="edu-meta">2013</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-deg">12th Grade (CBSE, English)</div>
+        <div class="edu-meta">2009 &bull; Marks: 78.6%</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-deg">10th Grade (CBSE, English)</div>
+        <div class="edu-meta">2007 &bull; Marks: 86.2%</div>
+      </div>
+
+      <div class="sec-title">Languages</div>
+      <div class="lang-list">
+        English &bull; Hindi &bull; Odia
+      </div>
+    </div>
+
+    <!-- RIGHT MAIN COLUMN -->
+    <div class="main">
+      <div class="sec-title">Profile Summary</div>
+      <p class="summary">
+        Results-oriented <strong>Technical Architect</strong> &amp; Lead Data Engineer with <strong>12+ years of experience</strong>
+        designing and scaling enterprise data platforms across <strong>Azure</strong> (Data Factory, Databricks, PySpark, Unity Catalog, Delta Lake)
+        and <strong>AWS</strong> (Lambda, Glue, S3, DynamoDB, ECR). Proven track record leading 15-member engineering teams,
+        delivering complex cloud migrations, building reusable data quality &amp; AI-accelerated discovery frameworks, and optimizing compute costs.
+      </p>
+
+      <div class="sec-title">Work Experience</div>
+
+      <!-- Hashedin by Deloitte -->
+      <div class="job">
+        <div class="job-top">
+          <div class="job-title">Technical Architect</div>
+          <div class="job-date">Jun 2026 – Present</div>
+        </div>
+        <div class="job-company">Hashedin by Deloitte &bull; Bengaluru</div>
+        <ul class="bullets">
+          <li><strong>VISA — Unified Data Layer &amp; AI-Accelerated STTM Discovery:</strong> Led codebase discovery to reverse-engineer fragmented source layers into <strong>25+ standardized STTMs</strong>, enabling cross-team dataset reuse and a unified data layer blueprint. Built reusable <strong>Claude Code skills</strong> from manually validated STTMs to batch-generate mappings across legacy Python codebases — achieving <strong>3x faster delivery (60% effort reduction)</strong> with human-in-the-loop review.</li>
+          <li><strong>Delta Airlines — End-to-End Modular Data Quality (DQ) Framework on AWS:</strong> Created POC and implemented a reusable, wheel-packaged (<code>.whl</code>) <strong>Python DQ module</strong> invoked inline across <strong>5 AWS Lambda &amp; Glue pipelines</strong>, replacing manual bad-record tracking. Engineered full lifecycle DQ governance from anomaly capture and upstream source alerts to <strong>DynamoDB</strong> remediation tracking through closure, deployed via a <strong>hub-and-spoke ECR &amp; Git monorepo model</strong>.</li>
+        </ul>
+        <div class="tech-line">Tech Stack: AWS Lambda, Glue Catalog &amp; Notebooks, S3 &amp; S3 Tables, DynamoDB, ECR, Python (.whl), Claude Code, Kiro, Git Enterprise &amp; Monorepo</div>
+      </div>
+
+      <!-- Capgemini -->
+      <div class="job">
+        <div class="job-top">
+          <div class="job-title">Technical Lead</div>
+          <div class="job-date">May 2022 – Jun 2026</div>
+        </div>
+        <div class="job-company">Capgemini &bull; Bengaluru</div>
+        <ul class="bullets">
+          <li>Led a high-performing team of <strong>15 data engineers</strong> in managing and scaling a global data platform for <strong>Unilever</strong>.</li>
+          <li>Engineered metadata-driven ingestion pipelines in Azure Data Factory, increasing data processing efficiency by <strong>40%</strong>.</li>
+          <li>Spearheaded migration of <strong>100+ legacy workflows</strong> to Azure Databricks Serverless clusters, optimizing compute costs.</li>
+          <li>Orchestrated transition to <strong>Unity Catalog &amp; Delta Lake</strong> to enhance data governance and schema consistency.</li>
+          <li>Architected automated monitoring and alerting solutions using Power BI, reducing incident response times by <strong>30%</strong>.</li>
+          <li>Established robust CI/CD frameworks for ADF and Databricks using Azure DevOps, streamlining deployment cycles.</li>
+        </ul>
+      </div>
+
+      <!-- Legato -->
+      <div class="job">
+        <div class="job-top">
+          <div class="job-title">Senior Consultant</div>
+          <div class="job-date">Dec 2020 – May 2022</div>
+        </div>
+        <div class="job-company">Legato Health Technologies</div>
+        <ul class="bullets">
+          <li>Developed enterprise-grade data pipelines in Azure Data Factory for healthcare data lake ingestion.</li>
+          <li>Enhanced system reliability with Azure Logic Apps for automated notifications and custom retry logic.</li>
+          <li>Collaborated on architecture discussions to centralize multiple data sources into Azure SQL, improving data accessibility.</li>
+        </ul>
+      </div>
+
+      <!-- Cognizant -->
+      <div class="job">
+        <div class="job-top">
+          <div class="job-title">Senior Associate</div>
+          <div class="job-date">Mar 2019 – Dec 2020</div>
+        </div>
+        <div class="job-company">Cognizant</div>
+        <ul class="bullets">
+          <li>Managed transaction processing systems for a banking client to implement the Swiss QR payment standard.</li>
+          <li>Modernized COBOL batch jobs to comply with regulatory standards, ensuring system uptime.</li>
+          <li>Partnered with teams to troubleshoot mainframe batch issues, delivering critical fixes.</li>
+        </ul>
+      </div>
+
+      <!-- Deloitte -->
+      <div class="job">
+        <div class="job-top">
+          <div class="job-title">Consultant</div>
+          <div class="job-date">Sep 2017 – Mar 2019</div>
+        </div>
+        <div class="job-company">Deloitte US India</div>
+        <ul class="bullets">
+          <li>Led a healthcare system migration, transitioning claim processing systems from legacy platforms.</li>
+          <li>Developed custom CICS screens and COBOL modules to automate manual steps in processing workflows.</li>
+          <li>Ensured data consistency through end-to-end testing of migrated components.</li>
+        </ul>
+      </div>
+
+      <!-- Infosys -->
+      <div class="job">
+        <div class="job-top">
+          <div class="job-title">Senior Systems Engineer</div>
+          <div class="job-date">Feb 2014 – Aug 2017</div>
+        </div>
+        <div class="job-company">Infosys Technology Limited</div>
+        <ul class="bullets">
+          <li>Supported CIS2 migration focusing on COBOL and JCL development for complex billing and metering modules.</li>
+          <li>Managed the full SDLC for various projects, ensuring production stability post-implementation.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
