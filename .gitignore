@@ -1,0 +1,6 @@
+# Exclude large third-party study PDF folders from GitHub Pages
+GCP DATA ENGINEERING/
+AWS DATA ENGINEERING/
+AZURE DATA ENGINEERING1/
+.DS_Store
+Thumbs.db
