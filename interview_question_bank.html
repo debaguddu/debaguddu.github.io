@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Data Engineering Interview Question Bank &amp; Sample Projects | Debaranjan Behera</title>
+  <title>Data Engineering Interview Question Bank (100+ Q&amp;A &amp; 15 Projects) | Debaranjan Behera</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -43,31 +43,33 @@
     /* ── Top Navbar ── */
     .topbar {
       position: sticky; top: 0; z-index: 200;
-      background: rgba(8, 13, 26, 0.95);
+      background: rgba(8, 13, 26, 0.96);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       padding: 0.85rem 1.8rem;
     }
     .topbar-inner {
-      max-width: 1320px; margin: 0 auto;
+      max-width: 1360px; margin: 0 auto;
       display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
     }
-    .topbar-left { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+    .topbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
     .nav-btn {
       display: inline-flex; align-items: center; gap: 0.45rem;
-      padding: 0.45rem 0.9rem; border-radius: 8px;
+      padding: 0.45rem 0.85rem; border-radius: 8px;
       border: 1px solid var(--border); color: var(--text-secondary);
-      text-decoration: none; font-size: 0.82rem; font-weight: 600; transition: all 0.2s;
+      text-decoration: none; font-size: 0.8rem; font-weight: 600; transition: all 0.2s;
+      cursor: pointer; background: transparent; font-family: var(--font-sans);
     }
     .nav-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(79,142,247,0.1); }
     .nav-btn.primary { background: rgba(79,142,247,0.14); border-color: rgba(79,142,247,0.4); color: #93b8fa; }
-    .brand { font-size: 1.05rem; font-weight: 800; }
+    .nav-btn.quiz-on { background: rgba(124,92,252,0.22); border-color: var(--accent-alt); color: #ddd6fe; }
+    .brand { font-size: 1.05rem; font-weight: 800; margin-left: 0.2rem; }
     .brand span { color: var(--accent); }
 
-    .controls { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .controls { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
     .search-input {
       background: var(--bg-card2); border: 1px solid var(--border); border-radius: 8px;
-      padding: 0.48rem 0.85rem; color: var(--text-primary); font-size: 0.85rem;
+      padding: 0.46rem 0.85rem; color: var(--text-primary); font-size: 0.84rem;
       width: 240px; outline: none; font-family: var(--font-sans);
     }
     .search-input:focus { border-color: var(--accent); }
@@ -75,7 +77,7 @@
     .diff-filters { display: flex; gap: 0.35rem; }
     .diff-btn {
       background: var(--bg-card2); border: 1px solid var(--border); color: var(--text-secondary);
-      padding: 0.4rem 0.75rem; border-radius: 20px; font-size: 0.76rem; font-weight: 600;
+      padding: 0.38rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
       cursor: pointer; transition: all 0.2s; font-family: var(--font-sans);
     }
     .diff-btn.active, .diff-btn:hover { border-color: var(--accent); color: #fff; background: rgba(79,142,247,0.2); }
@@ -86,45 +88,47 @@
     /* ── Category Tabs ── */
     .cat-bar {
       background: var(--bg-card); border-bottom: 1px solid var(--border);
-      padding: 0.75rem 1.8rem; overflow-x: auto;
+      padding: 0.72rem 1.8rem; overflow-x: auto;
     }
     .cat-inner {
-      max-width: 1320px; margin: 0 auto;
-      display: flex; gap: 0.55rem; flex-wrap: wrap;
+      max-width: 1360px; margin: 0 auto;
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
     }
     .cat-pill {
       display: inline-flex; align-items: center; gap: 0.4rem;
-      padding: 0.42rem 0.95rem; border-radius: 8px;
+      padding: 0.4rem 0.88rem; border-radius: 8px;
       background: rgba(255,255,255,0.03); border: 1px solid var(--border);
-      color: var(--text-secondary); text-decoration: none; font-size: 0.82rem; font-weight: 600;
+      color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; font-weight: 600;
       transition: all 0.2s; white-space: nowrap;
     }
-    .cat-pill:hover, .cat-pill.active {
-      border-color: var(--accent); color: #fff; background: rgba(79,142,247,0.16);
+    .cat-pill:hover { border-color: var(--accent); color: #fff; background: rgba(79,142,247,0.16); }
+    .cat-count {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent);
+      background: rgba(79,142,247,0.12); padding: 0.05rem 0.42rem; border-radius: 10px;
     }
 
     /* ── Main Container ── */
-    .container { max-width: 1200px; margin: 0 auto; padding: 2.2rem 1.5rem 5rem; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 2.2rem 1.5rem 5rem; }
 
     .hero-intro {
       background: linear-gradient(135deg, var(--bg-card) 0%, rgba(79,142,247,0.08) 100%);
       border: 1px solid rgba(79,142,247,0.3); border-radius: 16px;
       padding: 2rem 2.2rem; margin-bottom: 2.5rem;
     }
-    .hero-intro h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 0.5rem; }
-    .hero-intro p { color: var(--text-secondary); font-size: 0.96rem; max-width: 820px; }
-    .stats-strip { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.2rem; }
+    .hero-intro h1 { font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 0.5rem; }
+    .hero-intro p { color: var(--text-secondary); font-size: 0.95rem; max-width: 860px; }
+    .stats-strip { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem; }
     .stat-chip {
-      font-family: var(--font-mono); font-size: 0.78rem; color: #93b8fa;
+      font-family: var(--font-mono); font-size: 0.76rem; color: #93b8fa;
       background: rgba(79,142,247,0.1); border: 1px solid rgba(79,142,247,0.28);
-      padding: 0.3rem 0.8rem; border-radius: 20px;
+      padding: 0.28rem 0.78rem; border-radius: 20px;
     }
 
     /* ── Topic Section ── */
     .topic-section { margin-bottom: 3.5rem; scroll-margin-top: 90px; }
     .sec-head {
-      display: flex; align-items: center; gap: 0.8rem;
-      border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.85rem;
+      border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1.4rem; flex-wrap: wrap;
     }
     .sec-icon {
       width: 38px; height: 38px; border-radius: 10px;
@@ -133,32 +137,32 @@
     }
     .sec-head h2 { font-size: 1.45rem; font-weight: 800; }
     .sec-count {
-      margin-left: auto; font-family: var(--font-mono); font-size: 0.75rem;
+      margin-left: auto; font-family: var(--font-mono); font-size: 0.74rem;
       color: var(--text-muted); background: var(--bg-card); border: 1px solid var(--border);
-      padding: 0.2rem 0.65rem; border-radius: 20px;
+      padding: 0.22rem 0.7rem; border-radius: 20px;
     }
 
     .subsec-title {
-      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.09em;
-      color: var(--accent); font-weight: 700; margin: 1.6rem 0 1rem;
+      font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.09em;
+      color: var(--accent); font-weight: 700; margin: 1.5rem 0 0.95rem;
       display: flex; align-items: center; gap: 0.5rem;
     }
     .subsec-title.scenario { color: #c084fc; }
 
     /* ── Question Card ── */
-    .q-grid { display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
+    .q-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
     .q-card {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.4rem 1.6rem; transition: border-color 0.2s;
+      border-radius: 14px; padding: 1.35rem 1.55rem; transition: border-color 0.2s;
     }
     .q-card:hover { border-color: rgba(79,142,247,0.45); }
     .q-card.scenario-card { border-left: 3px solid var(--accent-alt); }
 
     .q-top {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
-      margin-bottom: 0.75rem; flex-wrap: wrap;
+      flex-wrap: wrap;
     }
-    .q-title { font-size: 1.04rem; font-weight: 700; color: var(--text-primary); flex: 1; }
+    .q-title { font-size: 1.02rem; font-weight: 700; color: var(--text-primary); flex: 1; }
     .badges { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
     .badge {
       font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
@@ -169,35 +173,43 @@
     .badge.Hard   { background: rgba(251,113,133,0.14);color: var(--hard);   border: 1px solid rgba(251,113,133,0.35); }
     .badge.type   { background: rgba(124,92,252,0.14); color: #c4b5fd;       border: 1px solid rgba(124,92,252,0.35); }
 
-    .simple-ans {
-      font-size: 0.93rem; color: #cbd5e1; margin-bottom: 0.75rem;
+    .toggle-ans-btn {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text-secondary);
+      padding: 0.18rem 0.6rem; border-radius: 6px; font-size: 0.72rem; cursor: pointer;
+      font-family: var(--font-mono); transition: all 0.2s;
     }
+    .toggle-ans-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .q-answer { margin-top: 0.75rem; }
+    .q-answer.hidden { display: none; }
+
+    .simple-ans { font-size: 0.93rem; color: #cbd5e1; margin-bottom: 0.65rem; }
     .simple-ans strong { color: #fff; }
-    .steps-list { padding-left: 1.25rem; margin: 0.5rem 0 0.75rem; color: var(--text-secondary); font-size: 0.9rem; }
+    .steps-list { padding-left: 1.25rem; margin: 0.45rem 0 0.7rem; color: var(--text-secondary); font-size: 0.89rem; }
     .steps-list li { margin-bottom: 0.35rem; }
 
     .pro-tip {
       background: rgba(79,142,247,0.08); border-left: 3px solid var(--accent);
-      padding: 0.55rem 0.9rem; border-radius: 0 8px 8px 0;
+      padding: 0.52rem 0.9rem; border-radius: 0 8px 8px 0;
       font-size: 0.84rem; color: #93b8fa; margin-top: 0.6rem;
     }
 
     pre {
       background: var(--bg-code); border: 1px solid var(--border);
-      border-radius: 10px; padding: 0.9rem 1rem; overflow-x: auto;
+      border-radius: 10px; padding: 0.85rem 1rem; overflow-x: auto;
       font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.55;
-      color: #e2e8f0; margin: 0.65rem 0;
+      color: #e2e8f0; margin: 0.6rem 0 0.2rem;
     }
     code.inline {
       font-family: var(--font-mono); font-size: 0.82rem; color: #93b8fa;
-      background: rgba(79,142,247,0.12); padding: 0.1rem 0.4rem; border-radius: 4px;
+      background: rgba(79,142,247,0.12); padding: 0.1rem 0.38rem; border-radius: 4px;
     }
 
     /* ── Sample Projects Grid ── */
-    .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.25rem; }
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.2rem; }
     .proj-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 1.45rem; display: flex; flex-direction: column; justify-content: space-between;
       transition: all 0.25s;
     }
     .proj-card:hover { border-color: var(--accent); transform: translateY(-4px); }
@@ -205,18 +217,18 @@
       font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
       color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.45rem;
     }
-    .proj-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.6rem; }
-    .proj-card p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.85rem; }
+    .proj-card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 0.55rem; }
+    .proj-card p { font-size: 0.87rem; color: var(--text-secondary); margin-bottom: 0.85rem; }
     .proj-flow {
-      font-family: var(--font-mono); font-size: 0.76rem; color: #cbd5e1;
+      font-family: var(--font-mono); font-size: 0.75rem; color: #cbd5e1;
       background: var(--bg-code); border: 1px solid var(--border);
-      padding: 0.55rem 0.75rem; border-radius: 8px; margin-bottom: 0.9rem;
+      padding: 0.55rem 0.75rem; border-radius: 8px; margin-bottom: 0.85rem;
     }
     .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .proj-tags span {
-      font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary);
+      font-family: var(--font-mono); font-size: 0.71rem; color: var(--text-secondary);
       background: rgba(255,255,255,0.04); border: 1px solid var(--border);
-      padding: 0.18rem 0.55rem; border-radius: 20px;
+      padding: 0.16rem 0.55rem; border-radius: 20px;
     }
 
     .back-to-top {
@@ -239,6 +251,7 @@
       <div class="topbar-left">
         <a href="index.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Portfolio</a>
         <a href="databricks_interview_masterclass.html" class="nav-btn primary"><i class="fas fa-bolt"></i> Databricks Masterclass (18+)</a>
+        <button id="quizBtn" class="nav-btn" onclick="toggleQuizMode()"><i class="fas fa-eye-slash"></i> Quiz Mode</button>
         <div class="brand">DE <span>Question Bank</span></div>
       </div>
       <div class="controls">
@@ -254,623 +267,152 @@
   </header>
 
   <nav class="cat-bar">
-    <div class="cat-inner">
-      <a href="#azure" class="cat-pill"><i class="fab fa-microsoft"></i> Azure</a>
-      <a href="#aws" class="cat-pill"><i class="fab fa-aws"></i> AWS</a>
-      <a href="#gcp" class="cat-pill"><i class="fab fa-google"></i> GCP</a>
-      <a href="#databricks" class="cat-pill"><i class="fas fa-layer-group"></i> Databricks</a>
-      <a href="#sql" class="cat-pill"><i class="fas fa-database"></i> Hands-On SQL</a>
-      <a href="#pyspark" class="cat-pill"><i class="fas fa-fire"></i> Hands-On PySpark</a>
-      <a href="#python" class="cat-pill"><i class="fab fa-python"></i> Hands-On Python</a>
-      <a href="#sample-projects" class="cat-pill"><i class="fas fa-project-diagram"></i> Sample Projects</a>
-    </div>
+    <div class="cat-inner" id="cat-nav"></div>
   </nav>
 
   <main class="container">
-
     <section class="hero-intro">
       <h1>Data Engineering Interview Question Bank &amp; Sample Projects</h1>
       <p>
-        Curated by <strong>Debaranjan Behera (Technical Architect)</strong> — real interview questions and production scenarios across <strong>Azure, AWS, GCP, Databricks, SQL, PySpark, and Python</strong>, explained in plain, simple English without unnecessary jargon.
+        Curated by <strong>Debaranjan Behera (Technical Architect)</strong> — <strong>103</strong> real interview questions and scenario-based solutions across <strong>Azure, AWS, GCP, Databricks, SQL, PySpark, and Python</strong>, plus <strong>15 End-to-End Sample Projects</strong>, all explained in simple, jargon-free English.
       </p>
       <div class="stats-strip">
-        <span class="stat-chip" id="visible-count">Showing All Questions</span>
+        <span class="stat-chip" id="visible-count">Loading questions...</span>
         <span class="stat-chip">Easy · Medium · Hard Tagged</span>
-        <span class="stat-chip">Scenario-Based Subsections</span>
-        <span class="stat-chip">8 End-to-End Sample Projects</span>
+        <span class="stat-chip">Core + Scenario-Based Subsections</span>
+        <span class="stat-chip">Quiz Mode Supported</span>
       </div>
     </section>
 
-    <!-- ══════════════════ 1. AZURE ══════════════════ -->
-    <section id="azure" class="topic-section">
-      <div class="sec-head">
-        <div class="sec-icon"><i class="fab fa-microsoft"></i></div>
-        <h2>Azure Data Engineering</h2>
-        <span class="sec-count">ADF · ADLS Gen2 · Synapse · Fabric</span>
-      </div>
+    <div id="sections-root"></div>
 
-      <div class="subsec-title"><i class="fas fa-book-open"></i> Core Concepts</div>
-      <div class="q-grid">
-        <article class="q-card" data-diff="Easy">
-          <div class="q-top">
-            <h3 class="q-title">1. What is the difference between Control Flow and Data Flow in Azure Data Factory (ADF)?</h3>
-            <div class="badges"><span class="badge Easy">Easy</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Think of <strong>Control Flow</strong> as the manager that decides <em>what runs and in what order</em> (copying a file, running a notebook, sending an email). <strong>Data Flow</strong> is the worker that opens the data and <em>transforms it</em> (filtering rows, joining tables, changing columns) using Spark behind the scenes.</p>
-          <div class="pro-tip"><strong>Pro Tip:</strong> For heavy transformations on large data, teams often use ADF Control Flow to orchestrate and Azure Databricks to transform.</div>
-        </article>
-
-        <article class="q-card" data-diff="Easy">
-          <div class="q-top">
-            <h3 class="q-title">2. Why do we use ADLS Gen2 instead of regular Azure Blob Storage for data lakes?</h3>
-            <div class="badges"><span class="badge Easy">Easy</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Regular Blob Storage treats folders like fake labels in a file name — renaming a folder with 10,000 files means copying all 10,000 files one by one. <strong>ADLS Gen2</strong> has a real folder structure (Hierarchical Namespace), so renaming or deleting a folder happens instantly, and Spark/Databricks reads it much faster.</p>
-        </article>
-
-        <article class="q-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">3. What is an Integration Runtime (IR) in ADF, and when do you use Self-Hosted IR?</h3>
-            <div class="badges"><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Integration Runtime is the computer engine that actually moves your data. Use <strong>Azure IR</strong> when both source and destination are in the cloud. Use <strong>Self-Hosted IR</strong> when your data sits inside a private office server (on-premises) or a private network that Azure cannot reach directly.</p>
-        </article>
-      </div>
-
-      <div class="subsec-title scenario"><i class="fas fa-lightbulb"></i> Scenario-Based Questions &amp; Answers</div>
-      <div class="q-grid">
-        <article class="q-card scenario-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 1: Your ADF Copy activity keeps failing intermittently due to network blips. How do you make it fault-tolerant?</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Don't let a 5-second network hiccup kill a 1-hour pipeline. Tell ADF to automatically try again, and if it still fails, notify the team.</p>
-          <ul class="steps-list">
-            <li>Open the Copy Activity <strong>Settings</strong> and set <strong>Retry count = 3</strong> and <strong>Retry interval = 30 seconds</strong>.</li>
-            <li>Attach a <strong>Failure (red) arrow</strong> to a Web/Logic App activity to send an alert to Teams or Email with the exact error message.</li>
-            <li>For large tables, use <strong>watermark / incremental loading</strong> so a rerun only picks up what wasn't copied yet.</li>
-          </ul>
-        </article>
-
-        <article class="q-card scenario-card" data-diff="Hard">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 2: You need to ingest 50+ SQL Server tables into ADLS Gen2 every night. Will you build 50 separate pipelines?</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Hard">Hard</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> No! Build <strong>one metadata-driven pipeline</strong>. Store the list of 50 table names, target folders, and last-loaded timestamps in a small control table in Azure SQL.</p>
-          <ul class="steps-list">
-            <li><strong>Lookup Activity:</strong> Reads the 50 active table configs from the control table.</li>
-            <li><strong>ForEach Activity:</strong> Loops over all 50 tables in parallel (e.g., batch count 10).</li>
-            <li><strong>Dynamic Copy Activity:</strong> Uses parameters (<code class="inline">@item().tableName</code>) to copy only new rows since the last watermark, then updates the watermark.</li>
-          </ul>
-          <div class="pro-tip"><strong>Real Impact:</strong> Adding a 51st table takes 1 row in SQL — zero code changes or deployments!</div>
-        </article>
-
-        <article class="q-card scenario-card" data-diff="Hard">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 3: In Azure Synapse, a large retail table's queries are slowing down as history grows. How do you fix it?</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Hard">Hard</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Synapse splits data across 60 mini-databases behind the scenes. If data is split poorly, one mini-database does all the work while 59 sit idle.</p>
-          <ul class="steps-list">
-            <li>Use <strong>HASH distribution</strong> on the column you join on most (e.g., <code class="inline">CustomerID</code>) for huge fact tables, and <strong>REPLICATE</strong> for small lookup tables.</li>
-            <li>Partition the table by <strong>Date</strong> so queries for "last month" skip older years completely.</li>
-            <li>Keep statistics updated so Synapse picks the fastest query plan.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- ══════════════════ 2. AWS ══════════════════ -->
-    <section id="aws" class="topic-section">
-      <div class="sec-head">
-        <div class="sec-icon"><i class="fab fa-aws"></i></div>
-        <h2>AWS Data Engineering</h2>
-        <span class="sec-count">Glue · Lambda · S3 · Athena · Redshift · DynamoDB</span>
-      </div>
-
-      <div class="subsec-title"><i class="fas fa-book-open"></i> Core Concepts</div>
-      <div class="q-grid">
-        <article class="q-card" data-diff="Easy">
-          <div class="q-top">
-            <h3 class="q-title">1. How do S3, AWS Glue Catalog, and Amazon Athena work together?</h3>
-            <div class="badges"><span class="badge Easy">Easy</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Think of <strong>S3</strong> as your bookshelf holding the files, <strong>Glue Data Catalog</strong> as the library index card saying what columns and file types are inside, and <strong>Athena</strong> as the reader that lets you run normal SQL queries directly on those S3 files without setting up any database server.</p>
-        </article>
-
-        <article class="q-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">2. When should you use AWS Lambda vs. AWS Glue for data processing?</h3>
-            <div class="badges"><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> <strong>AWS Lambda</strong> is like a sprinter — great for quick tasks under 15 minutes on small files (triggering a job, validating a small JSON, sending alerts). <strong>AWS Glue</strong> is like a cargo truck — built on Spark to process gigabytes or terabytes of data in parallel with no 15-minute limit.</p>
-        </article>
-
-        <article class="q-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">3. Why is storing data in Parquet better than CSV on Amazon S3?</h3>
-            <div class="badges"><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> CSV stores data row by row as plain text, so Athena has to read the entire file even if you only select 2 out of 50 columns. <strong>Parquet</strong> stores data by column and compresses it — shrinking storage by up to 80% and making Athena queries much faster and cheaper (since Athena charges per GB scanned).</p>
-        </article>
-      </div>
-
-      <div class="subsec-title scenario"><i class="fas fa-lightbulb"></i> Scenario-Based Questions &amp; Answers</div>
-      <div class="q-grid">
-        <article class="q-card scenario-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 1: A 2 GB file landed in S3, and your AWS Lambda function timed out after 15 minutes. How do you redesign it?</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Never force Lambda to do heavy lifting. Turn Lambda into a lightweight <strong>traffic cop</strong> that immediately hands the work to a scalable engine.</p>
-          <ul class="steps-list">
-            <li>S3 upload triggers a tiny <strong>Lambda</strong> (runs in &lt; 2 seconds).</li>
-            <li>Lambda simply starts an <strong>AWS Glue Job</strong> (or <strong>Step Functions</strong> workflow) and passes the S3 file path.</li>
-            <li>Glue processes the 2 GB file across multiple Spark workers and writes clean Parquet output to S3.</li>
-          </ul>
-        </article>
-
-        <article class="q-card scenario-card" data-diff="Hard">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 2: Redshift reports are taking 2x longer after data grew, even though CPU and Memory look normal. What is wrong?</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Hard">Hard</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> When hardware isn't maxed out, the slowdown is almost always <strong>disk I/O and uneven data layout</strong> — Redshift is reading too many unnecessary blocks or shuffling data between nodes.</p>
-          <ul class="steps-list">
-            <li>Check <strong>Sort Keys</strong>: ensure the table is sorted by the column used in <code class="inline">WHERE</code> date filters so Redshift skips old blocks.</li>
-            <li>Check <strong>Distribution Style</strong>: align the <code class="inline">DISTKEY</code> on large joined tables so matching rows sit on the same node.</li>
-            <li>Run <code class="inline">VACUUM</code> and <code class="inline">ANALYZE</code> to clean up deleted rows and refresh table statistics.</li>
-          </ul>
-        </article>
-
-        <article class="q-card scenario-card" data-diff="Hard">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 3: How do you build a reusable Data Quality (DQ) check across multiple Lambda and Glue pipelines?</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Hard">Hard</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Instead of copy-pasting validation code into every pipeline, package your DQ rules into a single <strong>Python library (<code class="inline">.whl</code>)</strong>.</p>
-          <ul class="steps-list">
-            <li>Package schema, null, and duplicate checks into a versioned Python <code class="inline">.whl</code> stored in S3 / CodeArtifact / ECR.</li>
-            <li>Every Lambda or Glue job imports that module inline before writing to the target table.</li>
-            <li>Route bad records to a quarantine S3 bucket and log the issue ID + status in <strong>DynamoDB</strong> so upstream teams can fix and close it.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- ══════════════════ 3. GCP ══════════════════ -->
-    <section id="gcp" class="topic-section">
-      <div class="sec-head">
-        <div class="sec-icon"><i class="fab fa-google"></i></div>
-        <h2>GCP Data Engineering</h2>
-        <span class="sec-count">BigQuery · Dataflow · Pub/Sub · Dataproc · Composer</span>
-      </div>
-
-      <div class="subsec-title"><i class="fas fa-book-open"></i> Core Concepts</div>
-      <div class="q-grid">
-        <article class="q-card" data-diff="Easy">
-          <div class="q-top">
-            <h3 class="q-title">1. Why is BigQuery so fast at scanning terabytes of data without managing servers?</h3>
-            <div class="badges"><span class="badge Easy">Easy</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> BigQuery separates <strong>storage</strong> (where data sits) from <strong>compute</strong> (thousands of temporary workers that run your query). When you hit Run, Google spins up hundreds of slots in parallel, reads only the columns you asked for, and shuts them down immediately after.</p>
-        </article>
-
-        <article class="q-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">2. When do you choose Cloud Dataflow vs. Cloud Dataproc?</h3>
-            <div class="badges"><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Use <strong>Dataproc</strong> when you already have existing Hadoop/Spark code and want to move it to GCP quickly with minimal rewrites. Use <strong>Dataflow</strong> (Apache Beam) when you want a serverless, zero-cluster-management pipeline that handles both batch and real-time streaming with the exact same code.</p>
-        </article>
-
-        <article class="q-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">3. What is the difference between Partitioning and Clustering in BigQuery?</h3>
-            <div class="badges"><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> <strong>Partitioning</strong> splits your table into physical daily/monthly drawers (by date or integer range). <strong>Clustering</strong> sorts the data inside each drawer by up to 4 columns (like <code class="inline">Country</code> or <code class="inline">CustomerID</code>). Using both together cuts query cost dramatically.</p>
-        </article>
-      </div>
-
-      <div class="subsec-title scenario"><i class="fas fa-lightbulb"></i> Scenario-Based Questions &amp; Answers</div>
-      <div class="q-grid">
-        <article class="q-card scenario-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 1: Pub/Sub delivers a message twice during a network retry. How do you ensure BigQuery doesn't get duplicate rows?</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Pub/Sub guarantees <em>"at-least-once"</em> delivery, meaning duplicates can happen. Design your pipeline so running the same message twice produces the same final result (<strong>idempotency</strong>).</p>
-          <ul class="steps-list">
-            <li>Give every event a unique <code class="inline">event_id</code>.</li>
-            <li>Either deduplicate in <strong>Dataflow</strong> using stateful processing / sliding windows, or land raw events into a staging BigQuery table and run a scheduled <code class="inline">MERGE</code> (upsert) into the final table keyed on <code class="inline">event_id</code>.</li>
-          </ul>
-        </article>
-
-        <article class="q-card scenario-card" data-diff="Hard">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 2: Your BigQuery monthly bill spiked because analysts keep running <code class="inline">SELECT *</code> on huge tables. How do you control costs?</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Hard">Hard</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> BigQuery on-demand pricing charges by how many bytes your query reads. Stop people from accidentally scanning entire multi-year tables.</p>
-          <ul class="steps-list">
-            <li>Turn on <strong>Require partition filter</strong> on large tables so queries without a <code class="inline">WHERE date = ...</code> fail immediately before scanning.</li>
-            <li>Set <strong>Custom Cost Quotas</strong> per user/project and create <strong>Authorized Views / Materialized Views</strong> for common dashboards.</li>
-            <li>Switch heavy, predictable workloads from On-Demand to <strong>BigQuery Editions (Capacity Slots)</strong>.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- ══════════════════ 4. DATABRICKS ══════════════════ -->
-    <section id="databricks" class="topic-section">
-      <div class="sec-head">
-        <div class="sec-icon"><i class="fas fa-layer-group"></i></div>
-        <h2>Databricks &amp; Delta Lake</h2>
-        <span class="sec-count">Delta Lake · Unity Catalog · Auto Loader · Serverless</span>
-      </div>
-
-      <div class="pro-tip" style="margin-bottom:1.4rem;">
-        <strong>Want 18+ deep-dive Databricks diagrams, SQL/PySpark code, &amp; interview scripts?</strong>
-        Check out the dedicated <a href="databricks_interview_masterclass.html" style="color:#fff;text-decoration:underline;font-weight:700;">Databricks Senior Interview Masterclass →</a>
-      </div>
-
-      <div class="subsec-title"><i class="fas fa-book-open"></i> Core Concepts</div>
-      <div class="q-grid">
-        <article class="q-card" data-diff="Easy">
-          <div class="q-top">
-            <h3 class="q-title">1. What is Delta Lake in simple terms, and why is it better than plain Parquet?</h3>
-            <div class="badges"><span class="badge Easy">Easy</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Plain Parquet files are read-only — if a job crashes halfway, you get half-written corrupt data, and you can't easily update one row. <strong>Delta Lake</strong> adds a smart transaction log (<code class="inline">_delta_log</code>) on top of Parquet so you get database-like <strong>ACID transactions</strong>, <code class="inline">MERGE/UPDATE/DELETE</code>, and <strong>Time Travel</strong>.</p>
-        </article>
-
-        <article class="q-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">2. What is Unity Catalog and what problem does it solve?</h3>
-            <div class="badges"><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Before Unity Catalog, every Databricks workspace had its own separate permissions and tables. <strong>Unity Catalog</strong> is one central security guard and catalog across all workspaces — giving you a 3-level namespace (<code class="inline">catalog.schema.table</code>), fine-grained row/column access control, and automatic data lineage.</p>
-        </article>
-      </div>
-
-      <div class="subsec-title scenario"><i class="fas fa-lightbulb"></i> Scenario-Based Questions &amp; Answers</div>
-      <div class="q-grid">
-        <article class="q-card scenario-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 1: Someone accidentally ran a bad <code class="inline">DELETE</code> on a production Delta table. How do you recover it in 30 seconds?</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Delta Lake keeps old file versions until <code class="inline">VACUUM</code> cleans them up. Just check the table history and roll back to the version before the mistake.</p>
-<pre>DESCRIBE HISTORY prod.sales.orders;
-RESTORE TABLE prod.sales.orders TO VERSION AS OF 42;</pre>
-        </article>
-
-        <article class="q-card scenario-card" data-diff="Hard">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 2: A <code class="inline">MERGE</code> job on a 500M-row Delta table takes 45 minutes. How do you speed it up to under 5 minutes?</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Hard">Hard</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> <code class="inline">MERGE</code> is slow when Databricks has to open every single file in the table to look for matching IDs.</p>
-          <ul class="steps-list">
-            <li>Add a <strong>partition / date filter</strong> in the <code class="inline">ON</code> clause (e.g., <code class="inline">AND target.order_date &gt;= current_date() - 7</code>) so old months aren't scanned.</li>
-            <li>Enable <strong>Liquid Clustering</strong> (<code class="inline">CLUSTER BY (order_id)</code>) or run <code class="inline">OPTIMIZE ... ZORDER BY (order_id)</code> so matching IDs live in just a few files.</li>
-            <li>Enable <strong>Deletion Vectors</strong> so updates mark rows deleted instead of rewriting whole files.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- ══════════════════ 5. HANDS-ON SQL ══════════════════ -->
-    <section id="sql" class="topic-section">
-      <div class="sec-head">
-        <div class="sec-icon"><i class="fas fa-database"></i></div>
-        <h2>Hands-On SQL</h2>
-        <span class="sec-count">Window Functions · Deduplication · Gaps &amp; Islands</span>
-      </div>
-
-      <div class="subsec-title"><i class="fas fa-book-open"></i> Core Hands-On</div>
-      <div class="q-grid">
-        <article class="q-card" data-diff="Easy">
-          <div class="q-top">
-            <h3 class="q-title">1. Find the 2nd highest salary in each department (handling ties properly).</h3>
-            <div class="badges"><span class="badge Easy">Easy</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Use <code class="inline">DENSE_RANK()</code> instead of <code class="inline">ROW_NUMBER()</code>. If two people tie for #1 highest salary, <code class="inline">DENSE_RANK()</code> still gives the next person rank #2 without skipping numbers.</p>
-<pre>WITH ranked AS (
-  SELECT dept_id, emp_name, salary,
-         DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rnk
-  FROM employees
-)
-SELECT dept_id, emp_name, salary
-FROM ranked
-WHERE rnk = 2;</pre>
-        </article>
-
-        <article class="q-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">2. Calculate a 7-day rolling sum of daily sales.</h3>
-            <div class="badges"><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> A window frame (<code class="inline">ROWS BETWEEN 6 PRECEDING AND CURRENT ROW</code>) tells SQL to look at today plus the previous 6 rows for each day.</p>
-<pre>SELECT sale_date, daily_amount,
-       SUM(daily_amount) OVER (
-         ORDER BY sale_date
-         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
-       ) AS rolling_7d_sales
-FROM daily_sales;</pre>
-        </article>
-      </div>
-
-      <div class="subsec-title scenario"><i class="fas fa-lightbulb"></i> Scenario-Based SQL Challenges</div>
-      <div class="q-grid">
-        <article class="q-card scenario-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 1: Your order table got duplicate rows from a retry. Keep only the latest record per <code class="inline">order_id</code>.</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Number each duplicate starting from 1 with the newest timestamp first, then keep only row #1.</p>
-<pre>WITH deduped AS (
-  SELECT *,
-         ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY updated_at DESC) AS rn
-  FROM raw_orders
-)
-SELECT * FROM deduped WHERE rn = 1;</pre>
-        </article>
-
-        <article class="q-card scenario-card" data-diff="Hard">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 2: Find users who logged in for 3 or more consecutive days.</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Hard">Hard</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Subtract the row number (1, 2, 3...) from the login date! If dates are consecutive (May 10, May 11, May 12), subtracting 1, 2, 3 gives the <strong>exact same anchor date</strong> (May 9) — so you can just <code class="inline">GROUP BY</code> that anchor date.</p>
-<pre>WITH distinct_logins AS (
-  SELECT DISTINCT user_id, CAST(login_ts AS DATE) AS login_date
-  FROM user_logins
-),
-grouped AS (
-  SELECT user_id, login_date,
-         DATEADD(day, -ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date), login_date) AS grp
-  FROM distinct_logins
-)
-SELECT DISTINCT user_id
-FROM grouped
-GROUP BY user_id, grp
-HAVING COUNT(*) >= 3;</pre>
-        </article>
-      </div>
-    </section>
-
-    <!-- ══════════════════ 6. HANDS-ON PYSPARK ══════════════════ -->
-    <section id="pyspark" class="topic-section">
-      <div class="sec-head">
-        <div class="sec-icon"><i class="fas fa-fire"></i></div>
-        <h2>Hands-On PySpark</h2>
-        <span class="sec-count">Transformations · Skew · Corrupted Records</span>
-      </div>
-
-      <div class="subsec-title"><i class="fas fa-book-open"></i> Core Hands-On</div>
-      <div class="q-grid">
-        <article class="q-card" data-diff="Easy">
-          <div class="q-top">
-            <h3 class="q-title">1. Find the top 5 most frequent words in a large text file using PySpark.</h3>
-            <div class="badges"><span class="badge Easy">Easy</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Split each line into a list of words, turn each word into its own row with <code class="inline">explode()</code>, count them, and sort descending.</p>
-<pre>from pyspark.sql.functions import explode, split, lower, col, desc
-
-top_words = (
-    spark.read.text("/path/to/large_file.txt")
-    .select(explode(split(lower(col("value")), r"\s+")).alias("word"))
-    .filter(col("word") != "")
-    .groupBy("word").count()
-    .orderBy(desc("count"))
-    .limit(5)
-)</pre>
-        </article>
-
-        <article class="q-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">2. Explain <code class="inline">repartition()</code> vs <code class="inline">coalesce()</code> in simple terms.</h3>
-            <div class="badges"><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> <code class="inline">repartition(N)</code> reshuffles all data evenly across the network to create N equal-sized chunks (can increase or decrease). <code class="inline">coalesce(N)</code> only merges existing chunks on the same worker without a full network shuffle — great for reducing 500 tiny files down to 10 before writing.</p>
-        </article>
-      </div>
-
-      <div class="subsec-title scenario"><i class="fas fa-lightbulb"></i> Scenario-Based PySpark Challenges</div>
-      <div class="q-grid">
-        <article class="q-card scenario-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 1: A daily JSON feed has some malformed lines. How do you process valid rows without crashing and save the bad rows?</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Use Spark's <code class="inline">PERMISSIVE</code> mode with a <code class="inline">_corrupt_record</code> column. Spark puts broken lines into that column instead of throwing an error, so you can split good vs. bad rows cleanly.</p>
-<pre>df = spark.read.option("mode", "PERMISSIVE") \
-               .option("columnNameOfCorruptRecord", "_corrupt_record") \
-               .schema(expected_schema) \
-               .json("/raw/events/")
-
-good_df = df.filter(col("_corrupt_record").isNull()).drop("_corrupt_record")
-bad_df  = df.filter(col("_corrupt_record").isNotNull())</pre>
-        </article>
-
-        <article class="q-card scenario-card" data-diff="Hard">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 2: A Spark join is stuck at 99% because one key (<code class="inline">NULL</code> or <code class="inline">"UNKNOWN"</code>) has 80% of the rows. How do you fix it?</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Hard">Hard</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> That's <strong>Data Skew</strong> — 1 worker is doing 80% of the work. If the other table is small, use a <strong>Broadcast Join</strong> so there's no shuffle at all. If both tables are huge, add a random "salt" number (0–9) to split that giant key across 10 workers!</p>
-<pre>from pyspark.sql.functions import broadcast, concat, lit, floor, rand
-
-# Option A (small lookup table):
-df_joined = big_df.join(broadcast(small_df), "customer_id")
-
-# Option B (both huge + skewed key): add salt 0..9 to big_df and explode 0..9 in lookup_df</pre>
-        </article>
-      </div>
-    </section>
-
-    <!-- ══════════════════ 7. HANDS-ON PYTHON ══════════════════ -->
-    <section id="python" class="topic-section">
-      <div class="sec-head">
-        <div class="sec-icon"><i class="fab fa-python"></i></div>
-        <h2>Hands-On Python for Data Engineers</h2>
-        <span class="sec-count">Generators · Data Structures · Streaming Files</span>
-      </div>
-
-      <div class="subsec-title"><i class="fas fa-book-open"></i> Core Hands-On</div>
-      <div class="q-grid">
-        <article class="q-card" data-diff="Easy">
-          <div class="q-top">
-            <h3 class="q-title">1. Why use a Python Generator (<code class="inline">yield</code>) instead of returning a <code class="inline">list</code> for big files?</h3>
-            <div class="badges"><span class="badge Easy">Easy</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> A <code class="inline">list</code> loads all 10 million lines into RAM at once (which crashes your script). A <strong>generator</strong> reads and hands you 1 line at a time, using almost zero memory.</p>
-<pre>def read_large_file(path):
-    with open(path, "r", encoding="utf-8") as f:
-        for line in f:
-            yield line.strip()
-
-for record in read_large_file("huge_logs.txt"):
-    process(record)</pre>
-        </article>
-
-        <article class="q-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">2. Flatten a nested JSON dictionary into a single-level dictionary for tabular loading.</h3>
-            <div class="badges"><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Walk through the dictionary recursively, joining parent and child keys with an underscore (e.g., <code class="inline">user.address.city</code> becomes <code class="inline">user_address_city</code>).</p>
-<pre>def flatten_dict(d, parent_key="", sep="_"):
-    items = {}
-    for k, v in d.items():
-        new_key = f"{parent_key}{sep}{k}" if parent_key else k
-        if isinstance(v, dict):
-            items.update(flatten_dict(v, new_key, sep=sep))
-        else:
-            items[new_key] = v
-    return items</pre>
-        </article>
-      </div>
-
-      <div class="subsec-title scenario"><i class="fas fa-lightbulb"></i> Scenario-Based Python Challenges</div>
-      <div class="q-grid">
-        <article class="q-card scenario-card" data-diff="Medium">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 1: You call an external REST API that occasionally returns <code class="inline">429 Too Many Requests</code>. Write a clean retry wrapper.</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Medium">Medium</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Wait a little longer after each failed try (<strong>exponential backoff</strong>: 1s, 2s, 4s) so you don't hammer the API.</p>
-<pre>import time, requests
-
-def fetch_with_retry(url, retries=3):
-    for attempt in range(retries):
-        resp = requests.get(url, timeout=10)
-        if resp.status_code == 200:
-            return resp.json()
-        time.sleep(2 ** attempt)
-    raise RuntimeError(f"Failed after {retries} retries: {url}")</pre>
-        </article>
-
-        <article class="q-card scenario-card" data-diff="Hard">
-          <div class="q-top">
-            <h3 class="q-title">Scenario 2: Given a 10 GB CSV on a 4 GB RAM machine, count total sales per country without Pandas running out of memory.</h3>
-            <div class="badges"><span class="badge type">Scenario</span><span class="badge Hard">Hard</span></div>
-          </div>
-          <p class="simple-ans"><strong>In Simple Words:</strong> Read the CSV in small chunks (e.g., 100,000 rows at a time) or stream it with Python's built-in <code class="inline">csv</code> module and keep only a tiny dictionary of running totals in memory.</p>
-<pre>import csv
-from collections import defaultdict
-
-totals = defaultdict(float)
-with open("sales_10gb.csv", newline="", encoding="utf-8") as f:
-    for row in csv.DictReader(f):
-        totals[row["country"]] += float(row["amount"])</pre>
-        </article>
-      </div>
-    </section>
-
-    <!-- ══════════════════ 8. SAMPLE PROJECTS ══════════════════ -->
     <section id="sample-projects" class="topic-section">
       <div class="sec-head">
         <div class="sec-icon"><i class="fas fa-project-diagram"></i></div>
         <h2>Sample End-to-End Architecture Projects</h2>
-        <span class="sec-count">Azure · AWS · GCP Mini-Project Blueprints</span>
+        <span class="sec-count" id="proj-count">15 Blueprints · Azure · AWS · GCP</span>
       </div>
       <p style="color:var(--text-secondary); margin-bottom:1.5rem;">
-        Practical, interview-ready project architectures distilled from real-world cloud data engineering patterns — great for portfolio building and system design discussions.
+        Real-world cloud data engineering architectures across Azure, AWS, and GCP — ideal for hands-on portfolio building and system design interviews.
       </p>
-
-      <div class="proj-grid">
-        <article class="proj-card">
-          <div>
-            <div class="proj-cloud">Azure · Databricks · Unity Catalog</div>
-            <h3>1. Real-Time Traffic &amp; Roads Lakehouse</h3>
-            <p>Ingests incremental traffic feeds using Databricks Auto Loader into Bronze, cleans and enriches in Silver, builds traffic analytics in Gold, and deploys via Unity Catalog CI/CD.</p>
-            <div class="proj-flow">Landing (ADLS) → Auto Loader (Bronze) → Delta (Silver) → Gold → Power BI</div>
-          </div>
-          <div class="proj-tags"><span>Auto Loader</span><span>Delta Lake</span><span>Unity Catalog</span><span>CI/CD</span></div>
-        </article>
-
-        <article class="proj-card">
-          <div>
-            <div class="proj-cloud">Azure · On-Prem Migration</div>
-            <h3>2. On-Premises to Azure Cloud Data Migration</h3>
-            <p>Automates secure file extraction from an on-prem VM (CSV, Parquet, TXT) using Self-Hosted IR in ADF into ADLS Gen2, followed by PySpark transformations and Synapse serving.</p>
-            <div class="proj-flow">On-Prem VM → Self-Hosted IR (ADF) → ADLS Gen2 → Databricks → Synapse</div>
-          </div>
-          <div class="proj-tags"><span>Self-Hosted IR</span><span>ADF</span><span>ADLS Gen2</span><span>Synapse</span></div>
-        </article>
-
-        <article class="proj-card">
-          <div>
-            <div class="proj-cloud">Azure · Real-Time Streaming</div>
-            <h3>3. Live IoT / Event Dashboard with Stream Analytics</h3>
-            <p>Processes continuous unbounded event streams using Azure Event Hubs and Stream Analytics windowing queries, pushing live metrics directly into Power BI streaming datasets.</p>
-            <div class="proj-flow">Event Source → Event Hubs → Stream Analytics (SQL) → Power BI Live</div>
-          </div>
-          <div class="proj-tags"><span>Event Hubs</span><span>Stream Analytics</span><span>Power BI</span><span>Streaming</span></div>
-        </article>
-
-        <article class="proj-card">
-          <div>
-            <div class="proj-cloud">Azure · FinTech / Data Quality</div>
-            <h3>4. Trade Transaction Matching &amp; Validation</h3>
-            <p>Ingests daily buy/sell trade legs into Raw Blob Storage, validates and reconciles matched vs. broken trades in ADLS Gen2 Gold layer, and quarantines mismatches for ops review.</p>
-            <div class="proj-flow">Raw Blob → ADF Validation → Matching Engine → Gold / Quarantine</div>
-          </div>
-          <div class="proj-tags"><span>ADF</span><span>ADLS Gen2</span><span>Reconciliation</span><span>DQ Rules</span></div>
-        </article>
-
-        <article class="proj-card">
-          <div>
-            <div class="proj-cloud">AWS · Serverless Event Pipeline</div>
-            <h3>5. Event-Driven S3 → Glue → Redshift Pipeline</h3>
-            <p>Uses S3 upload events to trigger a lightweight Lambda router that launches AWS Glue PySpark jobs, catalogs schemas in Glue Catalog, and loads Parquet marts into Redshift.</p>
-            <div class="proj-flow">S3 Raw → Lambda Router → AWS Glue (Spark) → S3 Curated → Redshift</div>
-          </div>
-          <div class="proj-tags"><span>S3</span><span>Lambda</span><span>AWS Glue</span><span>Redshift</span></div>
-        </article>
-
-        <article class="proj-card">
-          <div>
-            <div class="proj-cloud">GCP · Streaming &amp; Warehouse</div>
-            <h3>6. Real-Time Clickstream with Pub/Sub &amp; BigQuery</h3>
-            <p>Streams clickstream events into Pub/Sub, deduplicates and enriches in serverless Cloud Dataflow (Apache Beam), and writes partitioned/clustered tables into BigQuery for Looker.</p>
-            <div class="proj-flow">App Events → Pub/Sub → Cloud Dataflow (Beam) → BigQuery → Looker</div>
-          </div>
-          <div class="proj-tags"><span>Pub/Sub</span><span>Dataflow</span><span>Apache Beam</span><span>BigQuery</span></div>
-        </article>
-      </div>
+      <div class="proj-grid" id="projects-root"></div>
     </section>
-
   </main>
 
   <button id="backToTop" class="back-to-top" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
+  <script src="assets/js/qbank_data.js"></script>
   <script>
     let currentDiff = 'All';
+    let quizMode = false;
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderQuestionCard(item, idx, isScenario) {
+      const stepsHtml = item.steps
+        ? `<ul class="steps-list">${item.steps.map(s => `<li>${s}</li>`).join('')}</ul>`
+        : '';
+      const codeHtml = item.code
+        ? `<pre><code>${escapeHtml(item.code)}</code></pre>`
+        : '';
+      const tipHtml = item.tip
+        ? `<div class="pro-tip"><strong>Pro Tip:</strong> ${item.tip}</div>`
+        : '';
+      const typeBadge = isScenario ? '<span class="badge type">Scenario</span>' : '';
+
+      return `
+        <article class="q-card ${isScenario ? 'scenario-card' : ''}" data-diff="${item.diff}">
+          <div class="q-top">
+            <h3 class="q-title">${idx}. ${item.q}</h3>
+            <div class="badges">
+              ${typeBadge}
+              <span class="badge ${item.diff}">${item.diff}</span>
+              <button class="toggle-ans-btn" onclick="toggleSingle(this)">Hide Answer</button>
+            </div>
+          </div>
+          <div class="q-answer">
+            <p class="simple-ans"><strong>In Simple Words:</strong> ${item.simple}</p>
+            ${stepsHtml}
+            ${codeHtml}
+            ${tipHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      const catNav = document.getElementById('cat-nav');
+      const root   = document.getElementById('sections-root');
+
+      catNav.innerHTML = QBANK_SECTIONS.map(sec => {
+        const count = sec.core.length + sec.scenarios.length;
+        return `<a href="#${sec.id}" class="cat-pill"><i class="${sec.icon}"></i> ${sec.title.replace(' Data Engineering', '').replace(' for Data Engineers', '').replace(' & Delta Lake', '')} <span class="cat-count">${count}</span></a>`;
+      }).join('') + `<a href="#sample-projects" class="cat-pill"><i class="fas fa-project-diagram"></i> Sample Projects <span class="cat-count">${SAMPLE_PROJECTS.length}</span></a>`;
+
+      root.innerHTML = QBANK_SECTIONS.map(sec => {
+        const total = sec.core.length + sec.scenarios.length;
+        const dbxBanner = sec.id === 'databricks'
+          ? `<div class="pro-tip" style="margin-bottom:1.2rem;"><strong>Want 18+ deep-dive Databricks diagrams &amp; interview scripts?</strong> Open the <a href="databricks_interview_masterclass.html" style="color:#fff;text-decoration:underline;font-weight:700;">Databricks Senior Interview Masterclass →</a></div>`
+          : '';
+        return `
+          <section id="${sec.id}" class="topic-section">
+            <div class="sec-head">
+              <div class="sec-icon"><i class="${sec.icon}"></i></div>
+              <h2>${sec.title}</h2>
+              <span class="sec-count">${total} Q&amp;A · ${sec.subtitle}</span>
+            </div>
+            ${dbxBanner}
+            <div class="subsec-title"><i class="fas fa-book-open"></i> Core Concepts (${sec.core.length})</div>
+            <div class="q-grid">
+              ${sec.core.map((q, i) => renderQuestionCard(q, i + 1, false)).join('')}
+            </div>
+            <div class="subsec-title scenario"><i class="fas fa-lightbulb"></i> Scenario-Based Questions &amp; Answers (${sec.scenarios.length})</div>
+            <div class="q-grid">
+              ${sec.scenarios.map((q, i) => renderQuestionCard(q, i + 1, true)).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      document.getElementById('projects-root').innerHTML = SAMPLE_PROJECTS.map(p => `
+        <article class="proj-card">
+          <div>
+            <div class="proj-cloud">${p.cloud}</div>
+            <h3>${p.title}</h3>
+            <p>${p.desc}</p>
+            <div class="proj-flow">${p.flow}</div>
+          </div>
+          <div class="proj-tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        </article>
+      `).join('');
+
+      applyFilters();
+    }
+
+    function toggleSingle(btn) {
+      const card = btn.closest('.q-card');
+      const ans  = card.querySelector('.q-answer');
+      const hidden = ans.classList.toggle('hidden');
+      btn.textContent = hidden ? 'Show Answer' : 'Hide Answer';
+    }
+
+    function toggleQuizMode() {
+      quizMode = !quizMode;
+      const btn = document.getElementById('quizBtn');
+      btn.classList.toggle('quiz-on', quizMode);
+      btn.innerHTML = quizMode
+        ? '<i class="fas fa-eye"></i> Exit Quiz Mode'
+        : '<i class="fas fa-eye-slash"></i> Quiz Mode';
+
+      document.querySelectorAll('.q-card').forEach(card => {
+        const ans = card.querySelector('.q-answer');
+        const tBtn = card.querySelector('.toggle-ans-btn');
+        ans.classList.toggle('hidden', quizMode);
+        tBtn.textContent = quizMode ? 'Show Answer' : 'Hide Answer';
+      });
+    }
 
     function setDiff(diff, btn) {
       currentDiff = diff;
@@ -881,23 +423,18 @@ with open("sales_10gb.csv", newline="", encoding="utf-8") as f:
 
     function applyFilters() {
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      const cards = document.querySelectorAll('.q-card');
       let shown = 0;
 
-      cards.forEach(card => {
+      document.querySelectorAll('.q-card').forEach(card => {
         const diff = card.dataset.diff || '';
         const text = card.innerText.toLowerCase();
-        const diffMatch = (currentDiff === 'All') || (diff === currentDiff);
-        const textMatch = !q || text.includes(q);
-        const visible = diffMatch && textMatch;
+        const visible = ((currentDiff === 'All') || (diff === currentDiff)) && (!q || text.includes(q));
         card.style.display = visible ? '' : 'none';
         if (visible) shown++;
       });
 
-      // Also filter sample project cards on search
       document.querySelectorAll('.proj-card').forEach(pc => {
-        const text = pc.innerText.toLowerCase();
-        pc.style.display = (!q || text.includes(q)) ? '' : 'none';
+        pc.style.display = (!q || pc.innerText.toLowerCase().includes(q)) ? '' : 'none';
       });
 
       document.getElementById('visible-count').textContent =
@@ -909,7 +446,7 @@ with open("sales_10gb.csv", newline="", encoding="utf-8") as f:
       if (topBtn) topBtn.style.display = window.scrollY > 350 ? 'flex' : 'none';
     }, { passive: true });
 
-    applyFilters();
+    renderAll();
   </script>
 </body>
 </html>
