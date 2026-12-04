@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Resume Builder | Debaranjan Behera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <style>
+    :root {
+      --bg-dark: #080d1a;
+      --bg-panel: #0f1623;
+      --bg-input: #131b2e;
+      --accent: #4f8ef7;
+      --accent-alt: #7c5cfc;
+      --accent-green: #22c55e;
+      --text-primary: #e2e8f4;
+      --text-secondary: #8b97b0;
+      --border: #1a2540;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    /* ── Top Bar ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 13, 26, 0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .back-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(79, 142, 247, 0.1);
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand-title span { color: var(--accent); }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: var(--font-sans);
+      transition: all 0.2s;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+    .btn-download {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(79, 142, 247, 0.35);
+    }
+    .btn-download:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(79, 142, 247, 0.5);
+    }
+
+    /* ── Workspace Split ── */
+    .workspace {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 1.5rem;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      align-items: start;
+    }
+
+    /* ── Editor Form ── */
+    .editor {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .form-section {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.15rem;
+    }
+    .form-section:last-child { border-bottom: none; padding-bottom: 0; }
+    .form-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+    .form-sec-head h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 0.65rem;
+    }
+    .field label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .field input, .field textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.55rem 0.75rem;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus, .field textarea:focus {
+      border-color: var(--accent);
+    }
+    .field textarea { resize: vertical; line-height: 1.45; }
+
+    .repeat-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      margin-bottom: 0.75rem;
+      position: relative;
+    }
+    .remove-btn {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .add-btn {
+      background: rgba(79, 142, 247, 0.12);
+      border: 1px solid rgba(79, 142, 247, 0.35);
+      color: #93b8fa;
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: rgba(79, 142, 247, 0.25); }
+
+    .tip-box {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: rgba(79, 142, 247, 0.07);
+      border: 1px solid rgba(79, 142, 247, 0.2);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      line-height: 1.5;
+    }
+
+    /* ── Live A4 Preview ── */
+    .preview-wrap {
+      position: sticky;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .preview-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      align-self: flex-start;
+    }
+
+    /* ── Resume Sheet (Exact A4 Executive Style) ── */
+    #resume-sheet {
+      width: 100%;
+      max-width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      color: #1e293b;
+      padding: 14mm;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      font-size: 9.4pt;
+      line-height: 1.45;
+    }
+    #resume-sheet a { color: #1d4ed8; text-decoration: none; }
+
+    .r-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid #1e3a8a;
+      padding-bottom: 11px;
+      margin-bottom: 13px;
+      gap: 16px;
+    }
+    .r-header-left { flex: 1; }
+    .r-name {
+      font-size: 20pt;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .r-role {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #1d4ed8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 3px;
+      margin-bottom: 6px;
+    }
+    .r-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      font-size: 8.4pt;
+      color: #334155;
+    }
+    .r-contact-row strong { color: #0f172a; }
+    .r-photo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 2.5px solid #1e3a8a;
+      flex-shrink: 0;
+    }
+
+    .r-layout {
+      display: flex;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .r-main {
+      width: 75%;
+      border-right: 1.5px solid #e2e8f0;
+      padding-right: 16px;
+    }
+    .r-sidebar {
+      width: 25%;
+      flex-shrink: 0;
+    }
+    .r-sec-title {
+      font-size: 9.4pt;
+      font-weight: 800;
+      color: #1e3a8a;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+      margin-top: 12px;
+    }
+    .r-sec-title:first-child { margin-top: 0; }
+    .r-summary {
+      font-size: 9pt;
+      color: #334155;
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+    .r-job {
+      margin-bottom: 11px;
+      page-break-inside: avoid;
+    }
+    .r-job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .r-job-title { font-size: 9.8pt; font-weight: 700; color: #0f172a; }
+    .r-job-date { font-size: 8.2pt; font-weight: 600; color: #475569; white-space: nowrap; }
+    .r-job-company { font-size: 9pt; font-weight: 700; color: #1d4ed8; margin-bottom: 3px; }
+    .r-bullets { padding-left: 15px; margin-top: 2px; }
+    .r-bullets li { margin-bottom: 3.5px; font-size: 8.7pt; color: #334155; }
+    .r-tech-line { font-size: 7.9pt; color: #475569; margin-top: 3px; font-style: italic; }
+
+    .r-skill-group { margin-bottom: 9px; }
+    .r-skill-group-name { font-size: 8.2pt; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+    .r-skill-list { display: flex; flex-wrap: wrap; gap: 4px; }
+    .r-skill-pill {
+      font-size: 7.3pt;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .r-edu-item { margin-bottom: 8px; }
+    .r-edu-deg { font-weight: 700; font-size: 8.5pt; color: #0f172a; }
+    .r-edu-school { font-size: 8.1pt; color: #475569; }
+    .r-edu-meta { font-size: 7.7pt; color: #64748b; }
+    .r-lang-list { font-size: 8.4pt; color: #334155; line-height: 1.6; }
+
+    /* ── Responsive ── */
+    @media (max-width: 1050px) {
+      .workspace { grid-template-columns: 1fr; }
+      .preview-wrap { position: static; }
+    }
+
+    /* ── Print / Save as PDF ── */
+    @page {
+      size: A4;
+      margin: 14mm;
+    }
+    @media print {
+      body { background: #ffffff !important; }
+      .topbar, .editor, .preview-label { display: none !important; }
+      .workspace {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+      .preview-wrap { position: static !important; display: block !important; }
+      #resume-sheet {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-height: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+      <div class="brand-title"><i class="fas fa-file-alt"></i> Interactive <span>Resume Builder</span></div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-ghost" onclick="loadSampleData()"><i class="fas fa-magic"></i> Load Sample</button>
+      <button type="button" class="btn btn-ghost" onclick="clearForm()"><i class="fas fa-eraser"></i> Clear</button>
+      <button type="button" class="btn btn-download" onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> Download PDF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT: FORM EDITOR -->
+    <section class="editor">
+      <div class="tip-box">
+        <strong>How it works:</strong> Fill in your details below — the A4 preview updates live. Click <strong>Download PDF</strong> and select <em>"Save as PDF"</em> (uncheck Headers &amp; Footers for a clean ATS-friendly resume).
+      </div>
+
+      <!-- Identity -->
+      <div class="form-section">
+        <div class="form-sec-head">
+          <h3><i class="fas fa-user"></i> Personal &amp; Contact</h3>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Full Name *</label>
+            <input type="text" id="f-name" placeholder="e.g., Alex Morgan" oninput="renderResume()" />
+          </div>
+          <div class="field">
+            <label>Target Role *</label>
+            <input type="text" id="f-role" placeholder="e.g., Technical Architect" oninput="renderResume()" />
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input type="text" id="f-phone" placeholder="+91 9876543210" oninput="renderResume()" />
+          </div>
+          <div class="field">
+            <label>Email *</label>
+            <input type="email" id="f-email" placeholder="alex@email.com" oninput="renderResume()" />
+          </div>
+          <div class="field">
+            <label>Location</label>
+            <input type="text" id="f-location" placeholder="Bengaluru, India" oninput="renderResume()" />
+          </div>
+          <div class="field">
+            <label>Years of Experience</label>
+            <input type="text" id="f-exp" placeholder="8+ Years" oninput="renderResume()" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>LinkedIn URL</label>
+            <input type="text" id="f-linkedin" placeholder="linkedin.com/in/username" oninput="renderResume()" />
+          </div>
+          <div class="field">
+            <label>GitHub / Portfolio URL</label>
+            <input type="text" id="f-github" placeholder="github.com/username" oninput="renderResume()" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Profile Photo (Optional)</label>
+          <input type="file" id="f-photo" accept="image/*" onchange="handlePhotoUpload(event)" />
+        </div>
+      </div>
+
+      <!-- Profile Summary -->
+      <div class="form-section">
+        <div class="form-sec-head">
+          <h3><i class="fas fa-align-left"></i> Profile Summary</h3>
+        </div>
+        <div class="field">
+          <textarea id="f-summary" rows="3" placeholder="Results-oriented engineer with X+ years of experience..." oninput="renderResume()"></textarea>
+        </div>
+      </div>
+
+      <!-- Work Experience -->
+      <div class="form-section">
+        <div class="form-sec-head">
+          <h3><i class="fas fa-briefcase"></i> Work Experience &amp; Projects</h3>
+          <button type="button" class="add-btn" onclick="addExperience()"><i class="fas fa-plus"></i> Add Role</button>
+        </div>
+        <div id="exp-list"></div>
+      </div>
+
+      <!-- Key Skills -->
+      <div class="form-section">
+        <div class="form-sec-head">
+          <h3><i class="fas fa-code"></i> Key Skills</h3>
+          <button type="button" class="add-btn" onclick="addSkillGroup()"><i class="fas fa-plus"></i> Add Category</button>
+        </div>
+        <div id="skill-list"></div>
+      </div>
+
+      <!-- Education & Languages -->
+      <div class="form-section">
+        <div class="form-sec-head">
+          <h3><i class="fas fa-graduation-cap"></i> Education &amp; Languages</h3>
+          <button type="button" class="add-btn" onclick="addEducation()"><i class="fas fa-plus"></i> Add Education</button>
+        </div>
+        <div id="edu-list"></div>
+        <div class="field" style="margin-top:0.5rem">
+          <label>Languages (comma or bullet separated)</label>
+          <input type="text" id="f-languages" placeholder="English, Hindi" oninput="renderResume()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: LIVE PREVIEW -->
+    <section class="preview-wrap">
+      <div class="preview-label"><i class="fas fa-eye"></i> Live A4 Executive Preview (Left 75% · Right 25%)</div>
+      <div id="resume-sheet"></div>
+    </section>
+  </main>
+
+  <script>
+    let photoDataUrl = '';
+
+    let experiences = [];
+    let skillGroups = [];
+    let educations  = [];
+
+    function escapeHtml(str) {
+      return (str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function cleanseText(str) {
+      return (str || '').trim().replace(/\s+/g, ' ');
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        photoDataUrl = ev.target.result;
+        renderResume();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addExperience(item = { title: '', company: '', dates: '', bullets: '', tech: '' }) {
+      experiences.push(item);
+      renderEditorLists();
+      renderResume();
+    }
+    function removeExperience(idx) {
+      experiences.splice(idx, 1);
+      renderEditorLists();
+      renderResume();
+    }
+
+    function addSkillGroup(item = { category: '', skills: '' }) {
+      skillGroups.push(item);
+      renderEditorLists();
+      renderResume();
+    }
+    function removeSkillGroup(idx) {
+      skillGroups.splice(idx, 1);
+      renderEditorLists();
+      renderResume();
+    }
+
+    function addEducation(item = { degree: '', school: '', meta: '' }) {
+      educations.push(item);
+      renderEditorLists();
+      renderResume();
+    }
+    function removeEducation(idx) {
+      educations.splice(idx, 1);
+      renderEditorLists();
+      renderResume();
+    }
+
+    function renderEditorLists() {
+      // Experiences
+      document.getElementById('exp-list').innerHTML = experiences.map((exp, i) => `
+        <div class="repeat-card">
+          <button type="button" class="remove-btn" onclick="removeExperience(${i})"><i class="fas fa-trash"></i></button>
+          <div class="grid-2">
+            <div class="field"><label>Role / Title</label><input type="text" value="${escapeHtml(exp.title)}" oninput="experiences[${i}].title=this.value;renderResume()" placeholder="Senior Engineer" /></div>
+            <div class="field"><label>Dates</label><input type="text" value="${escapeHtml(exp.dates)}" oninput="experiences[${i}].dates=this.value;renderResume()" placeholder="Jan 2023 – Present" /></div>
+          </div>
+          <div class="field"><label>Company &amp; Location</label><input type="text" value="${escapeHtml(exp.company)}" oninput="experiences[${i}].company=this.value;renderResume()" placeholder="Company Name • Bengaluru" /></div>
+          <div class="field"><label>Achievements / Project Bullets (one per line)</label><textarea rows="3" oninput="experiences[${i}].bullets=this.value;renderResume()" placeholder="Led migration of 50+ pipelines...&#10;Reduced latency by 35%...">${escapeHtml(exp.bullets)}</textarea></div>
+          <div class="field"><label>Tech Stack (optional)</label><input type="text" value="${escapeHtml(exp.tech)}" oninput="experiences[${i}].tech=this.value;renderResume()" placeholder="Azure, Databricks, PySpark, SQL" /></div>
+        </div>
+      `).join('');
+
+      // Skills
+      document.getElementById('skill-list').innerHTML = skillGroups.map((sg, i) => `
+        <div class="repeat-card">
+          <button type="button" class="remove-btn" onclick="removeSkillGroup(${i})"><i class="fas fa-trash"></i></button>
+          <div class="field"><label>Category</label><input type="text" value="${escapeHtml(sg.category)}" oninput="skillGroups[${i}].category=this.value;renderResume()" placeholder="Cloud &amp; Data Platform" /></div>
+          <div class="field"><label>Skills (comma separated)</label><input type="text" value="${escapeHtml(sg.skills)}" oninput="skillGroups[${i}].skills=this.value;renderResume()" placeholder="Azure Data Factory, Databricks, PySpark, SQL" /></div>
+        </div>
+      `).join('');
+
+      // Education
+      document.getElementById('edu-list').innerHTML = educations.map((ed, i) => `
+        <div class="repeat-card">
+          <button type="button" class="remove-btn" onclick="removeEducation(${i})"><i class="fas fa-trash"></i></button>
+          <div class="field"><label>Degree</label><input type="text" value="${escapeHtml(ed.degree)}" oninput="educations[${i}].degree=this.value;renderResume()" placeholder="B.Tech in Computer Science" /></div>
+          <div class="grid-2">
+            <div class="field"><label>Institution</label><input type="text" value="${escapeHtml(ed.school)}" oninput="educations[${i}].school=this.value;renderResume()" placeholder="University Name" /></div>
+            <div class="field"><label>Year / Score</label><input type="text" value="${escapeHtml(ed.meta)}" oninput="educations[${i}].meta=this.value;renderResume()" placeholder="2018 • 8.5 CGPA" /></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderResume() {
+      const name     = cleanseText(document.getElementById('f-name').value) || 'YOUR NAME';
+      const role     = cleanseText(document.getElementById('f-role').value) || 'TARGET ROLE';
+      const phone    = cleanseText(document.getElementById('f-phone').value);
+      const email    = cleanseText(document.getElementById('f-email').value);
+      const location = cleanseText(document.getElementById('f-location').value);
+      const expYrs   = cleanseText(document.getElementById('f-exp').value);
+      const linkedin = cleanseText(document.getElementById('f-linkedin').value);
+      const github   = cleanseText(document.getElementById('f-github').value);
+      const summary  = cleanseText(document.getElementById('f-summary').value) || 'Add a concise 2–3 sentence summary highlighting your expertise, leadership, and measurable impact.';
+      const langs    = cleanseText(document.getElementById('f-languages').value).split(/[,•|]/).map(s => s.trim()).filter(Boolean).join(' &bull; ');
+
+      document.title = `${name.replace(/\s+/g, '_')}_Resume`;
+
+      const contactItems = [
+        phone    ? `<span><strong>Phone:</strong> ${escapeHtml(phone)}</span>` : '',
+        email    ? `<span><strong>Email:</strong> ${escapeHtml(email)}</span>` : '',
+        location ? `<span><strong>Location:</strong> ${escapeHtml(location)}</span>` : '',
+        expYrs   ? `<span><strong>Experience:</strong> ${escapeHtml(expYrs)}</span>` : ''
+      ].filter(Boolean).join('');
+
+      const linkItems = [
+        linkedin ? `<span><strong>LinkedIn:</strong> <a href="https://${escapeHtml(linkedin.replace(/^https?:\/\//, ''))}" target="_blank">${escapeHtml(linkedin.replace(/^https?:\/\//, ''))}</a></span>` : '',
+        github   ? `<span><strong>GitHub:</strong> <a href="https://${escapeHtml(github.replace(/^https?:\/\//, ''))}" target="_blank">${escapeHtml(github.replace(/^https?:\/\//, ''))}</a></span>` : ''
+      ].filter(Boolean).join('');
+
+      const expHtml = experiences.map(exp => {
+        const bullets = (exp.bullets || '').split('\n').map(b => b.replace(/^[-•*]\s*/, '').trim()).filter(Boolean);
+        return `
+          <div class="r-job">
+            <div class="r-job-top">
+              <div class="r-job-title">${escapeHtml(exp.title || 'Role Title')}</div>
+              <div class="r-job-date">${escapeHtml(exp.dates || '')}</div>
+            </div>
+            <div class="r-job-company">${escapeHtml(exp.company || 'Company Name')}</div>
+            ${bullets.length ? `<ul class="r-bullets">${bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}
+            ${exp.tech ? `<div class="r-tech-line">Tech Stack: ${escapeHtml(exp.tech)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const skillsHtml = skillGroups.map(sg => {
+        const pills = (sg.skills || '').split(',').map(s => s.trim()).filter(Boolean);
+        return `
+          <div class="r-skill-group">
+            ${sg.category ? `<div class="r-skill-group-name">${escapeHtml(sg.category)}</div>` : ''}
+            <div class="r-skill-list">${pills.map(p => `<span class="r-skill-pill">${escapeHtml(p)}</span>`).join('')}</div>
+          </div>
+        `;
+      }).join('');
+
+      const eduHtml = educations.map(ed => `
+        <div class="r-edu-item">
+          <div class="r-edu-deg">${escapeHtml(ed.degree || '')}</div>
+          ${ed.school ? `<div class="r-edu-school">${escapeHtml(ed.school)}</div>` : ''}
+          ${ed.meta ? `<div class="r-edu-meta">${escapeHtml(ed.meta)}</div>` : ''}
+        </div>
+      `).join('');
+
+      document.getElementById('resume-sheet').innerHTML = `
+        <div class="r-header">
+          <div class="r-header-left">
+            <div class="r-name">${escapeHtml(name)}</div>
+            <div class="r-role">${escapeHtml(role)}</div>
+            ${contactItems ? `<div class="r-contact-row">${contactItems}</div>` : ''}
+            ${linkItems ? `<div class="r-contact-row" style="margin-top:3px;">${linkItems}</div>` : ''}
+          </div>
+          ${photoDataUrl ? `<img class="r-photo" src="${photoDataUrl}" alt="${escapeHtml(name)}" />` : ''}
+        </div>
+        <div class="r-layout">
+          <div class="r-main">
+            <div class="r-sec-title">Profile Summary</div>
+            <p class="r-summary">${escapeHtml(summary)}</p>
+            <div class="r-sec-title">Work Experience</div>
+            ${expHtml || '<p style="color:#64748b;font-size:8.5pt;">Add your work experience on the left.</p>'}
+          </div>
+          <div class="r-sidebar">
+            <div class="r-sec-title">Key Skills</div>
+            ${skillsHtml || '<p style="color:#64748b;font-size:8pt;">Add skills on the left.</p>'}
+            <div class="r-sec-title">Education</div>
+            ${eduHtml || '<p style="color:#64748b;font-size:8pt;">Add education on the left.</p>'}
+            ${langs ? `<div class="r-sec-title">Languages</div><div class="r-lang-list">${langs}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function downloadPDF() {
+      const name = cleanseText(document.getElementById('f-name').value);
+      const email = cleanseText(document.getElementById('f-email').value);
+      if (!name || !email) {
+        alert('Please enter at least your Full Name and Email before downloading.');
+        return;
+      }
+      window.print();
+    }
+
+    function loadSampleData() {
+      document.getElementById('f-name').value = 'Alex Morgan';
+      document.getElementById('f-role').value = 'Senior Data Engineer';
+      document.getElementById('f-phone').value = '+91 98765 43210';
+      document.getElementById('f-email').value = 'alex.morgan@email.com';
+      document.getElementById('f-location').value = 'Bengaluru, India';
+      document.getElementById('f-exp').value = '8+ Years';
+      document.getElementById('f-linkedin').value = 'linkedin.com/in/alexmorgan';
+      document.getElementById('f-github').value = 'github.com/alexmorgan';
+      document.getElementById('f-summary').value = 'Results-oriented Senior Data Engineer with 8+ years of experience designing scalable cloud lakehouses on Azure and AWS. Proven track record leading engineering teams, automating metadata-driven pipelines, and optimizing compute costs.';
+      document.getElementById('f-languages').value = 'English, Hindi';
+
+      experiences = [
+        {
+          title: 'Lead Data Engineer',
+          company: 'CloudTech Solutions • Bengaluru',
+          dates: 'May 2022 – Present',
+          bullets: 'Architected metadata-driven ingestion pipelines in Azure Data Factory, improving processing efficiency by 40%.\nMigrated 60+ legacy batch workflows to Databricks Serverless clusters, reducing compute spend by 30%.\nImplemented Unity Catalog governance and automated CI/CD deployments via Azure DevOps.',
+          tech: 'Azure Data Factory, Databricks, PySpark, Unity Catalog, Delta Lake, SQL'
+        },
+        {
+          title: 'Data Engineer',
+          company: 'DataFlow Corp • Hyderabad',
+          dates: 'Jul 2018 – Apr 2022',
+          bullets: 'Built modular Python Data Quality frameworks deployed on AWS Lambda and Glue across 10+ production pipelines.\nCentralized multi-source datasets into analytical warehouses for Power BI executive reporting.',
+          tech: 'AWS Lambda, AWS Glue, S3, DynamoDB, Python, Power BI'
+        }
+      ];
+
+      skillGroups = [
+        { category: 'Cloud & Data', skills: 'Azure Data Factory, Databricks, Delta Lake, Unity Catalog, AWS Glue, S3' },
+        { category: 'Languages', skills: 'PySpark, Python, SQL, KQL' },
+        { category: 'DevOps & BI', skills: 'Azure DevOps, CI/CD, Git, Power BI' }
+      ];
+
+      educations = [
+        { degree: 'B.Tech in Computer Science', school: 'National Institute of Technology', meta: '2018 • 8.6 CGPA' }
+      ];
+
+      renderEditorLists();
+      renderResume();
+    }
+
+    function clearForm() {
+      ['f-name','f-role','f-phone','f-email','f-location','f-exp','f-linkedin','f-github','f-summary','f-languages'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      photoDataUrl = '';
+      experiences = [{ title: '', company: '', dates: '', bullets: '', tech: '' }];
+      skillGroups = [{ category: 'Core Skills', skills: '' }];
+      educations  = [{ degree: '', school: '', meta: '' }];
+      renderEditorLists();
+      renderResume();
+    }
+
+    // Initialize with sample data so visitors immediately see the executive layout
+    loadSampleData();
+  </script>
+</body>
+</html>
