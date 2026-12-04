@@ -77,15 +77,17 @@
     /* Two-column layout */
     .layout {
       display: flex;
-      gap: 18px;
+      gap: 16px;
       align-items: flex-start;
     }
-    .sidebar {
-      width: 31%;
-      flex-shrink: 0;
-    }
     .main {
-      width: 69%;
+      width: 75%;
+    }
+    .sidebar {
+      width: 25%;
+      flex-shrink: 0;
+      border-left: 1.5px solid #e2e8f0;
+      padding-left: 13px;
     }
 
     /* Section Titles */
@@ -120,11 +122,11 @@
       gap: 4px;
     }
     .skill-pill {
-      font-size: 7.8pt;
+      font-size: 7.3pt;
       background: #eff6ff;
       color: #1e3a8a;
       border: 1px solid #bfdbfe;
-      padding: 2px 6px;
+      padding: 1.5px 5px;
       border-radius: 4px;
       font-weight: 600;
     }
@@ -230,80 +232,7 @@
   </div>
 
   <div class="layout">
-    <!-- LEFT SIDEBAR -->
-    <div class="sidebar">
-      <div class="sec-title">Key Skills</div>
-
-      <div class="skill-group">
-        <div class="skill-group-name">Azure Data Platform</div>
-        <div class="skill-list">
-          <span class="skill-pill">Azure Data Factory</span>
-          <span class="skill-pill">Azure Databricks</span>
-          <span class="skill-pill">Azure Data Lake</span>
-          <span class="skill-pill">Unity Catalog</span>
-          <span class="skill-pill">Delta Lake</span>
-          <span class="skill-pill">Azure SQL</span>
-          <span class="skill-pill">Log Analytics</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="skill-group-name">AWS &amp; Multi-Cloud</div>
-        <div class="skill-list">
-          <span class="skill-pill">AWS Lambda</span>
-          <span class="skill-pill">AWS Glue &amp; Catalog</span>
-          <span class="skill-pill">S3 &amp; S3 Tables</span>
-          <span class="skill-pill">DynamoDB</span>
-          <span class="skill-pill">AWS ECR</span>
-          <span class="skill-pill">Apache Beam / GCP</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="skill-group-name">Languages &amp; Analytics</div>
-        <div class="skill-list">
-          <span class="skill-pill">PySpark</span>
-          <span class="skill-pill">Python (.whl)</span>
-          <span class="skill-pill">SQL</span>
-          <span class="skill-pill">KQL</span>
-          <span class="skill-pill">Power BI</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="skill-group-name">DevOps &amp; AI Tooling</div>
-        <div class="skill-list">
-          <span class="skill-pill">Azure DevOps CI/CD</span>
-          <span class="skill-pill">Git Enterprise / Monorepo</span>
-          <span class="skill-pill">Hub &amp; Spoke Deploy</span>
-          <span class="skill-pill">Claude Code</span>
-          <span class="skill-pill">Kiro</span>
-          <span class="skill-pill">Serverless</span>
-        </div>
-      </div>
-
-      <div class="sec-title">Education</div>
-      <div class="edu-item">
-        <div class="edu-deg">B.Tech / B.E. | Electronics</div>
-        <div class="edu-school">Siksha O Anusandhan University, Bhubaneswar</div>
-        <div class="edu-meta">2013</div>
-      </div>
-      <div class="edu-item">
-        <div class="edu-deg">12th Grade (CBSE, English)</div>
-        <div class="edu-meta">2009 &bull; Marks: 78.6%</div>
-      </div>
-      <div class="edu-item">
-        <div class="edu-deg">10th Grade (CBSE, English)</div>
-        <div class="edu-meta">2007 &bull; Marks: 86.2%</div>
-      </div>
-
-      <div class="sec-title">Languages</div>
-      <div class="lang-list">
-        English &bull; Hindi &bull; Odia
-      </div>
-    </div>
-
-    <!-- RIGHT MAIN COLUMN -->
+    <!-- LEFT MAIN COLUMN (Profile Summary & Experience) -->
     <div class="main">
       <div class="sec-title">Profile Summary</div>
       <p class="summary">
@@ -400,7 +329,79 @@
           <li>Managed the full SDLC for various projects, ensuring production stability post-implementation.</li>
         </ul>
       </div>
+    </div>
 
+    <!-- RIGHT SIDEBAR (Key Skills, Education, Languages) -->
+    <div class="sidebar">
+      <div class="sec-title">Key Skills</div>
+
+      <div class="skill-group">
+        <div class="skill-group-name">Azure Data Platform</div>
+        <div class="skill-list">
+          <span class="skill-pill">Azure Data Factory</span>
+          <span class="skill-pill">Azure Databricks</span>
+          <span class="skill-pill">Azure Data Lake</span>
+          <span class="skill-pill">Unity Catalog</span>
+          <span class="skill-pill">Delta Lake</span>
+          <span class="skill-pill">Azure SQL</span>
+          <span class="skill-pill">Log Analytics</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-name">AWS &amp; Multi-Cloud</div>
+        <div class="skill-list">
+          <span class="skill-pill">AWS Lambda</span>
+          <span class="skill-pill">AWS Glue &amp; Catalog</span>
+          <span class="skill-pill">S3 &amp; S3 Tables</span>
+          <span class="skill-pill">DynamoDB</span>
+          <span class="skill-pill">AWS ECR</span>
+          <span class="skill-pill">Apache Beam / GCP</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-name">Languages &amp; Analytics</div>
+        <div class="skill-list">
+          <span class="skill-pill">PySpark</span>
+          <span class="skill-pill">Python (.whl)</span>
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">KQL</span>
+          <span class="skill-pill">Power BI</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-name">DevOps &amp; AI Tooling</div>
+        <div class="skill-list">
+          <span class="skill-pill">Azure DevOps CI/CD</span>
+          <span class="skill-pill">Git Enterprise / Monorepo</span>
+          <span class="skill-pill">Hub &amp; Spoke Deploy</span>
+          <span class="skill-pill">Claude Code</span>
+          <span class="skill-pill">Kiro</span>
+          <span class="skill-pill">Serverless</span>
+        </div>
+      </div>
+
+      <div class="sec-title">Education</div>
+      <div class="edu-item">
+        <div class="edu-deg">B.Tech / B.E. | Electronics</div>
+        <div class="edu-school">Siksha O Anusandhan University, Bhubaneswar</div>
+        <div class="edu-meta">2013</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-deg">12th Grade (CBSE, English)</div>
+        <div class="edu-meta">2009 &bull; Marks: 78.6%</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-deg">10th Grade (CBSE, English)</div>
+        <div class="edu-meta">2007 &bull; Marks: 86.2%</div>
+      </div>
+
+      <div class="sec-title">Languages</div>
+      <div class="lang-list">
+        English &bull; Hindi &bull; Odia
+      </div>
     </div>
   </div>
 
