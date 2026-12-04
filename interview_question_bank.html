@@ -40,9 +40,13 @@
     ::-webkit-scrollbar-track { background: var(--bg-dark); }
     ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
 
+    /* ── Sticky Top Wrapper ── */
+    .sticky-nav {
+      position: sticky; top: 0; z-index: 200;
+    }
+
     /* ── Top Navbar ── */
     .topbar {
-      position: sticky; top: 0; z-index: 200;
       background: rgba(8, 13, 26, 0.96);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
@@ -87,7 +91,9 @@
 
     /* ── Category Tabs ── */
     .cat-bar {
-      background: var(--bg-card); border-bottom: 1px solid var(--border);
+      background: rgba(15, 22, 35, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
       padding: 0.72rem 1.8rem; overflow-x: auto;
     }
     .cat-inner {
@@ -101,7 +107,7 @@
       color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; font-weight: 600;
       transition: all 0.2s; white-space: nowrap;
     }
-    .cat-pill:hover { border-color: var(--accent); color: #fff; background: rgba(79,142,247,0.16); }
+    .cat-pill:hover, .cat-pill.active { border-color: var(--accent); color: #fff; background: rgba(79,142,247,0.18); }
     .cat-count {
       font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent);
       background: rgba(79,142,247,0.12); padding: 0.05rem 0.42rem; border-radius: 10px;
@@ -125,7 +131,7 @@
     }
 
     /* ── Topic Section ── */
-    .topic-section { margin-bottom: 3.5rem; scroll-margin-top: 90px; }
+    .topic-section { margin-bottom: 3.5rem; scroll-margin-top: 140px; }
     .sec-head {
       display: flex; align-items: center; gap: 0.85rem;
       border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1.4rem; flex-wrap: wrap;
@@ -246,6 +252,7 @@
 </head>
 <body>
 
+  <div class="sticky-nav">
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
@@ -269,6 +276,7 @@
   <nav class="cat-bar">
     <div class="cat-inner" id="cat-nav"></div>
   </nav>
+  </div>
 
   <main class="container">
     <section class="hero-intro">
@@ -444,6 +452,15 @@
     const topBtn = document.getElementById('backToTop');
     window.addEventListener('scroll', () => {
       if (topBtn) topBtn.style.display = window.scrollY > 350 ? 'flex' : 'none';
+      const sections = document.querySelectorAll('.topic-section');
+      const pills = document.querySelectorAll('.cat-pill');
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 170) current = sec.getAttribute('id');
+      });
+      pills.forEach(p => {
+        p.classList.toggle('active', p.getAttribute('href') === '#' + current);
+      });
     }, { passive: true });
 
     renderAll();
