@@ -17,7 +17,7 @@
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
 
-  <link rel="stylesheet" href="assets/css/style.css?v=20261219" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261219c" />
   <script>
     // Apply saved theme before paint to prevent flash
     (function () {
@@ -710,33 +710,42 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Technical Knowledge Hub</h2>
-          <p class="section-desc">Interactive study banks, certification simulators, and tooling built for engineers.</p>
+          <p class="section-desc">Interactive study banks, certification simulators, and tooling built for engineers. Pro resources are currently unlocked as a Free Preview; upcoming updates will be exclusive to Pro members.</p>
         </div>
 
         <div class="hub-grid">
-          <a href="interview_question_bank.html" class="hub-card">
+          <a href="interview_question_bank.html" class="hub-card hub-card-pro" data-resource="question-bank">
             <div class="hub-card-top">
-              <span class="hub-tag">103 Q&amp;A + 15 Projects</span>
+              <div class="hub-meta-badges">
+                <span class="hub-tag">103 Q&amp;A + 15 Projects</span>
+                <span class="tier-badge tier-pro" data-tier-badge>PRO · Free Preview</span>
+              </div>
               <i class="fas fa-arrow-up-right-from-square hub-arrow" aria-hidden="true"></i>
             </div>
             <h3>Data Engineering Question Bank</h3>
             <p>Jargon-free core &amp; scenario-based Q&amp;A across Azure, AWS, GCP, Databricks, SQL, PySpark, and Python with Quiz Mode and Easy/Medium/Hard filters.</p>
-            <span class="hub-link-label">Open Question Bank</span>
+            <span class="hub-link-label">Explore Free Preview</span>
           </a>
 
-          <a href="https://debaguddu.github.io/Mock_Exam_CCA-F/" target="_blank" rel="noopener" class="hub-card">
+          <a href="https://debaguddu.github.io/Mock_Exam_CCA-F/" target="_blank" rel="noopener" class="hub-card hub-card-pro" data-resource="ccaf-exam">
             <div class="hub-card-top">
-              <span class="hub-tag">Interactive Simulator</span>
+              <div class="hub-meta-badges">
+                <span class="hub-tag">Interactive Simulator</span>
+                <span class="tier-badge tier-pro" data-tier-badge>PRO · Free Preview</span>
+              </div>
               <i class="fas fa-arrow-up-right-from-square hub-arrow" aria-hidden="true"></i>
             </div>
             <h3>CCA-F Practice Exam</h3>
             <p>Anthropic Claude Certified Architect – Foundations (CCA-F) interactive certification exam simulator with timed exam mode, study mode, and domain breakdown.</p>
-            <span class="hub-link-label">Launch Practice Exam</span>
+            <span class="hub-link-label">Launch Free Preview</span>
           </a>
 
-          <a href="databricks_interview_masterclass.html" class="hub-card">
+          <a href="databricks_interview_masterclass.html" class="hub-card" data-resource="masterclass">
             <div class="hub-card-top">
-              <span class="hub-tag">18+ Deep Dives</span>
+              <div class="hub-meta-badges">
+                <span class="hub-tag">18+ Deep Dives</span>
+                <span class="tier-badge tier-free" data-tier-badge>Free</span>
+              </div>
               <i class="fas fa-arrow-up-right-from-square hub-arrow" aria-hidden="true"></i>
             </div>
             <h3>Databricks Interview Masterclass</h3>
@@ -744,14 +753,17 @@
             <span class="hub-link-label">Read Masterclass</span>
           </a>
 
-          <a href="resume_builder.html" class="hub-card">
+          <a href="resume_builder.html" class="hub-card hub-card-pro" data-resource="resume-builder">
             <div class="hub-card-top">
-              <span class="hub-tag">Client-Side Tool</span>
+              <div class="hub-meta-badges">
+                <span class="hub-tag">Client-Side Tool</span>
+                <span class="tier-badge tier-pro" data-tier-badge>PRO · Free Preview</span>
+              </div>
               <i class="fas fa-arrow-up-right-from-square hub-arrow" aria-hidden="true"></i>
             </div>
             <h3>Interactive Resume Builder</h3>
             <p>Executive two-column A4 resume builder with live preview, dynamic experience &amp; skill blocks, and instant ATS-friendly PDF export right from your browser.</p>
-            <span class="hub-link-label">Build a Resume</span>
+            <span class="hub-link-label">Launch Free Preview</span>
           </a>
         </div>
       </div>
@@ -829,32 +841,81 @@
 
   <!-- ══════════════ FOOTER ══════════════ -->
   <footer>
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="nav-logo">DB<span class="accent">.</span></span>
-        <p>Debaranjan Behera · Technical Architect · Hashedin by Deloitte · <span id="year"></span></p>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="nav-logo">DB<span class="accent">.</span></span>
+          <p>Debaranjan Behera · Technical Architect · Hashedin by Deloitte · <span id="year"></span></p>
+        </div>
+        <div class="footer-socials">
+          <a href="https://github.com/debaguddu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/debaranjan-behera-23b0a418/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="mailto:debaranjanb1991@gmail.com" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="#projects">Projects</a>
-        <span aria-hidden="true">·</span>
-        <a href="#open-source">Open Source</a>
-        <span aria-hidden="true">·</span>
-        <a href="interview_question_bank.html">Question Bank</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://debaguddu.github.io/Mock_Exam_CCA-F/" target="_blank" rel="noopener">CCA-F Practice Exam</a>
-        <span aria-hidden="true">·</span>
-        <a href="databricks_interview_masterclass.html">Sample Interview Q&amp;A</a>
-        <span aria-hidden="true">·</span>
-        <a href="resume_builder.html">Resume Builder</a>
-      </div>
-      <div class="footer-socials">
-        <a href="https://github.com/debaguddu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/debaranjan-behera-23b0a418/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        <a href="mailto:debaranjanb1991@gmail.com" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h3 class="footer-col-title">Resources <span class="tier-badge tier-free">Free</span></h3>
+          <ul class="footer-link-list">
+            <li><a href="#projects" data-resource="projects">Projects</a></li>
+            <li><a href="#open-source" data-resource="open-source">Open Source</a></li>
+            <li><a href="databricks_interview_masterclass.html" data-resource="masterclass">Sample Interview Q&amp;A</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Pro / Premium <span class="tier-badge tier-pro">Free Preview</span></h3>
+          <ul class="footer-link-list">
+            <li>
+              <a href="interview_question_bank.html" data-resource="question-bank">
+                <span>Question Bank</span>
+                <span class="tier-badge tier-pro-mini" data-tier-badge>PRO</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://debaguddu.github.io/Mock_Exam_CCA-F/" target="_blank" rel="noopener" data-resource="ccaf-exam">
+                <span>CCA-F Practice Exam</span>
+                <span class="tier-badge tier-pro-mini" data-tier-badge>PRO</span>
+              </a>
+            </li>
+            <li>
+              <a href="resume_builder.html" data-resource="resume-builder">
+                <span>Resume Builder</span>
+                <span class="tier-badge tier-pro-mini" data-tier-badge>PRO</span>
+              </a>
+            </li>
+            <li class="footer-upcoming">
+              <span>Cloud Architecture Deep-Dives</span>
+              <span class="tier-badge tier-soon">Soon</span>
+            </li>
+          </ul>
+          <p class="footer-pro-note">Currently free to explore · Upcoming updates will be exclusive to Pro members.</p>
+        </div>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261219"></script>
+  <!-- ══════════════ PRO UPGRADE / LOCKED MODAL (Future Paywall) ══════════════ -->
+  <div id="upgrade-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="upgrade-modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <span class="tier-badge tier-pro">PRO</span>
+        <button type="button" id="upgrade-modal-close" class="icon-btn" aria-label="Close modal">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+      <h3 id="upgrade-modal-title">Pro Member Access Required</h3>
+      <p id="upgrade-modal-desc">This resource is part of the Pro Knowledge Hub.</p>
+      <div class="modal-actions">
+        <a id="upgrade-modal-cta" href="mailto:debaranjanb1991@gmail.com?subject=Pro%20Access%20Inquiry" class="btn-primary">
+          Request Pro Access
+        </a>
+        <button type="button" id="upgrade-modal-cancel" class="btn-secondary">Maybe Later</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js?v=20261219c"></script>
 </body>
 </html>

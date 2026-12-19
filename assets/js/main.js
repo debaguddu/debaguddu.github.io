@@ -211,6 +211,104 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 });
 
+/* ── Freemium Resource Config (Flip accessMode: 'preview' -> 'locked' to gate) ── */
+const FREEMIUM_RESOURCES = {
+  'projects':       { title: 'Enterprise Projects',               url: '#projects',                                      tier: 'free',    accessMode: 'open' },
+  'open-source':    { title: 'Open Source GitHub Projects',       url: '#open-source',                                   tier: 'free',    accessMode: 'open' },
+  'masterclass':    { title: 'Databricks Interview Masterclass',  url: 'databricks_interview_masterclass.html',          tier: 'free',    accessMode: 'open' },
+  'resume-builder': {
+    title: 'Interactive Resume Builder',
+    url: 'resume_builder.html',
+    tier: 'premium',
+    accessMode: 'preview',
+    description: 'Executive two-column A4 resume builder with live preview and instant ATS-friendly PDF export.'
+  },
+  'question-bank':  {
+    title: 'Data Engineering Question Bank',
+    url: 'interview_question_bank.html',
+    tier: 'premium',
+    accessMode: 'preview',
+    description: 'Full access to 103+ jargon-free Q&A across Azure, AWS, GCP, Databricks, SQL, PySpark, Python, and 15 sample architecture blueprints.'
+  },
+  'ccaf-exam': {
+    title: 'CCA-F Practice Exam Simulator',
+    url: 'https://debaguddu.github.io/Mock_Exam_CCA-F/',
+    tier: 'premium',
+    accessMode: 'preview',
+    description: 'Timed certification exam simulator and domain-by-domain study bank for Anthropic Claude Certified Architect – Foundations.'
+  }
+};
+
+const upgradeModal = document.getElementById('upgrade-modal');
+const upgradeTitle = document.getElementById('upgrade-modal-title');
+const upgradeDesc  = document.getElementById('upgrade-modal-desc');
+const upgradeCta   = document.getElementById('upgrade-modal-cta');
+let lastFocusedTrigger = null;
+
+function openUpgradeModal(resource, triggerEl) {
+  if (!upgradeModal) return;
+  lastFocusedTrigger = triggerEl || document.activeElement;
+  if (upgradeTitle) upgradeTitle.textContent = `Unlock ${resource.title}`;
+  if (upgradeDesc)  upgradeDesc.textContent  = resource.description || 'This resource is exclusive to Pro members.';
+  if (upgradeCta) {
+    const subj = encodeURIComponent(`Pro Access Request: ${resource.title}`);
+    upgradeCta.href = `mailto:debaranjanb1991@gmail.com?subject=${subj}`;
+  }
+  upgradeModal.hidden = false;
+  const closeBtn = document.getElementById('upgrade-modal-close');
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeUpgradeModal() {
+  if (!upgradeModal || upgradeModal.hidden) return;
+  upgradeModal.hidden = true;
+  if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+    lastFocusedTrigger.focus();
+  }
+}
+
+if (upgradeModal) {
+  document.getElementById('upgrade-modal-close')?.addEventListener('click', closeUpgradeModal);
+  document.getElementById('upgrade-modal-cancel')?.addEventListener('click', closeUpgradeModal);
+  upgradeModal.addEventListener('click', (e) => {
+    if (e.target === upgradeModal) closeUpgradeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !upgradeModal.hidden) closeUpgradeModal();
+  });
+}
+
+function initFreemiumResources() {
+  document.querySelectorAll('[data-resource]').forEach(el => {
+    const key = el.dataset.resource;
+    const cfg = FREEMIUM_RESOURCES[key];
+    if (!cfg) return;
+
+    const badge = el.querySelector('[data-tier-badge]');
+    const isLocked = cfg.tier === 'premium' && cfg.accessMode === 'locked';
+
+    if (badge) {
+      const isMini = badge.classList.contains('tier-pro-mini');
+      if (cfg.tier === 'free') {
+        badge.textContent = 'Free';
+      } else if (isLocked) {
+        badge.textContent = isMini ? 'PRO · Locked' : 'PRO · Members Only';
+      } else {
+        badge.textContent = isMini ? 'PRO' : 'PRO · Free Preview';
+      }
+    }
+
+    if (isLocked) {
+      el.setAttribute('aria-haspopup', 'dialog');
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openUpgradeModal(cfg, el);
+      });
+    }
+  });
+}
+initFreemiumResources();
+
 /* ── GitHub stats loader ── */
 async function loadGitHubStats(username) {
   if (!username) return;
