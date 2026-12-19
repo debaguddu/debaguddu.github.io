@@ -88,10 +88,9 @@ if (impactExpEl) {
 
 /* ── Typed text effect (respects prefers-reduced-motion) ── */
 const phrases = [
-  'Technical Architect',
-  'Cloud & Data Platform Architect',
+  'Technical Architect, Cloud & Data Platforms',
   'Azure & Databricks Specialist',
-  'AWS & Multi-Cloud Data Engineer',
+  'AWS & Multi-Cloud Data Architect',
   `Technical Leader – ${expYears}+ Years`
 ];
 const typedEl = document.getElementById('typed');
@@ -126,52 +125,6 @@ if (typedEl && !reducedMotion) {
   setTimeout(type, 1800);
 }
 
-/* ── Projects Filter Tabs (All / Enterprise / Open Source) ── */
-const tabBtns = document.querySelectorAll('.tab-btn[data-filter]');
-const enterpriseGrid = document.getElementById('enterprise-grid');
-const opensourceHeader = document.getElementById('open-source');
-const opensourceGrid = document.getElementById('opensource-grid');
-const projectsMore = document.querySelector('.projects-more');
-
-function setProjectFilter(filter) {
-  tabBtns.forEach(btn => {
-    const active = btn.dataset.filter === filter;
-    btn.classList.toggle('active', active);
-    btn.setAttribute('aria-selected', String(active));
-  });
-
-  const showEnterprise = filter === 'all' || filter === 'enterprise';
-  const showOpenSource = filter === 'all' || filter === 'opensource';
-
-  if (enterpriseGrid) {
-    enterpriseGrid.classList.toggle('is-hidden', !showEnterprise);
-    if (showEnterprise && !reducedMotion) {
-      enterpriseGrid.classList.remove('is-switching');
-      void enterpriseGrid.offsetWidth;
-      enterpriseGrid.classList.add('is-switching');
-    }
-  }
-  if (opensourceHeader) {
-    opensourceHeader.classList.toggle('is-hidden', !showOpenSource);
-    opensourceHeader.style.marginTop = filter === 'opensource' ? '0' : '';
-    opensourceHeader.style.paddingTop = filter === 'opensource' ? '0' : '';
-    opensourceHeader.style.borderTop = filter === 'opensource' ? 'none' : '';
-  }
-  if (opensourceGrid) {
-    opensourceGrid.classList.toggle('is-hidden', !showOpenSource);
-    if (showOpenSource && !reducedMotion) {
-      opensourceGrid.classList.remove('is-switching');
-      void opensourceGrid.offsetWidth;
-      opensourceGrid.classList.add('is-switching');
-    }
-  }
-  if (projectsMore) projectsMore.classList.toggle('is-hidden', !showOpenSource);
-}
-
-tabBtns.forEach(btn => {
-  btn.addEventListener('click', () => setProjectFilter(btn.dataset.filter));
-});
-
 /* ── Footer year ── */
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -201,7 +154,6 @@ function handleFormSubmit(e) {
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
     const hash = a.getAttribute('href');
-    if (hash === '#open-source') setProjectFilter('all');
     const target = document.querySelector(hash);
     if (target) {
       e.preventDefault();
@@ -210,104 +162,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     }
   });
 });
-
-/* ── Freemium Resource Config (Flip accessMode: 'preview' -> 'locked' to gate) ── */
-const FREEMIUM_RESOURCES = {
-  'projects':       { title: 'Enterprise Projects',               url: '#projects',                                      tier: 'free',    accessMode: 'open' },
-  'open-source':    { title: 'Open Source GitHub Projects',       url: '#open-source',                                   tier: 'free',    accessMode: 'open' },
-  'masterclass':    { title: 'Databricks Interview Masterclass',  url: 'databricks_interview_masterclass.html',          tier: 'free',    accessMode: 'open' },
-  'resume-builder': {
-    title: 'Interactive Resume Builder',
-    url: 'resume_builder.html',
-    tier: 'premium',
-    accessMode: 'preview',
-    description: 'Executive two-column A4 resume builder with live preview and instant ATS-friendly PDF export.'
-  },
-  'question-bank':  {
-    title: 'Data Engineering Question Bank',
-    url: 'interview_question_bank.html',
-    tier: 'premium',
-    accessMode: 'preview',
-    description: 'Full access to 103+ jargon-free Q&A across Azure, AWS, GCP, Databricks, SQL, PySpark, Python, and 15 sample architecture blueprints.'
-  },
-  'ccaf-exam': {
-    title: 'CCA-F Practice Exam Simulator',
-    url: 'https://debaguddu.github.io/Mock_Exam_CCA-F/',
-    tier: 'premium',
-    accessMode: 'preview',
-    description: 'Timed certification exam simulator and domain-by-domain study bank for Anthropic Claude Certified Architect – Foundations.'
-  }
-};
-
-const upgradeModal = document.getElementById('upgrade-modal');
-const upgradeTitle = document.getElementById('upgrade-modal-title');
-const upgradeDesc  = document.getElementById('upgrade-modal-desc');
-const upgradeCta   = document.getElementById('upgrade-modal-cta');
-let lastFocusedTrigger = null;
-
-function openUpgradeModal(resource, triggerEl) {
-  if (!upgradeModal) return;
-  lastFocusedTrigger = triggerEl || document.activeElement;
-  if (upgradeTitle) upgradeTitle.textContent = `Unlock ${resource.title}`;
-  if (upgradeDesc)  upgradeDesc.textContent  = resource.description || 'This resource is exclusive to Pro members.';
-  if (upgradeCta) {
-    const subj = encodeURIComponent(`Pro Access Request: ${resource.title}`);
-    upgradeCta.href = `mailto:debaranjanb1991@gmail.com?subject=${subj}`;
-  }
-  upgradeModal.hidden = false;
-  const closeBtn = document.getElementById('upgrade-modal-close');
-  if (closeBtn) closeBtn.focus();
-}
-
-function closeUpgradeModal() {
-  if (!upgradeModal || upgradeModal.hidden) return;
-  upgradeModal.hidden = true;
-  if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
-    lastFocusedTrigger.focus();
-  }
-}
-
-if (upgradeModal) {
-  document.getElementById('upgrade-modal-close')?.addEventListener('click', closeUpgradeModal);
-  document.getElementById('upgrade-modal-cancel')?.addEventListener('click', closeUpgradeModal);
-  upgradeModal.addEventListener('click', (e) => {
-    if (e.target === upgradeModal) closeUpgradeModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !upgradeModal.hidden) closeUpgradeModal();
-  });
-}
-
-function initFreemiumResources() {
-  document.querySelectorAll('[data-resource]').forEach(el => {
-    const key = el.dataset.resource;
-    const cfg = FREEMIUM_RESOURCES[key];
-    if (!cfg) return;
-
-    const badge = el.querySelector('[data-tier-badge]');
-    const isLocked = cfg.tier === 'premium' && cfg.accessMode === 'locked';
-
-    if (badge) {
-      const isMini = badge.classList.contains('tier-pro-mini');
-      if (cfg.tier === 'free') {
-        badge.textContent = 'Free';
-      } else if (isLocked) {
-        badge.textContent = isMini ? 'PRO · Locked' : 'PRO · Members Only';
-      } else {
-        badge.textContent = isMini ? 'PRO' : 'PRO · Free Preview';
-      }
-    }
-
-    if (isLocked) {
-      el.setAttribute('aria-haspopup', 'dialog');
-      el.addEventListener('click', (e) => {
-        e.preventDefault();
-        openUpgradeModal(cfg, el);
-      });
-    }
-  });
-}
-initFreemiumResources();
 
 /* ── GitHub stats loader ── */
 async function loadGitHubStats(username) {
