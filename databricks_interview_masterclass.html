@@ -6,24 +6,26 @@
   <title>Azure Databricks & Data Engineering Interview Masterclass Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/freemium.css">
   <style>
     :root {
-      --bg-primary: #080d1a;
-      --bg-secondary: #0f1623;
-      --bg-card: #131b2e;
-      --bg-code: #0b1120;
-      --text-main: #e2e8f4;
-      --text-muted: #8b97b0;
-      --accent-blue: #4f8ef7;
+      --bg-primary: var(--bg-page);
+      --bg-secondary: var(--bg-surface);
+      --bg-card: var(--bg-elevated);
+      --bg-code: #0b0e16;
+      --text-main: var(--text-primary);
+      --text-muted: #94a3b8;
+      --accent-blue: var(--accent);
       --accent-teal: #2dd4bf;
       --accent-amber: #fbbf24;
-      --accent-purple: #7c5cfc;
+      --accent-purple: #a78bfa;
       --accent-rose: #fb7185;
-      --accent-green: #22c55e;
-      --border-color: #1a2540;
-      --border-highlight: #4f8ef7;
-      --tag-bg: rgba(79, 142, 247, 0.12);
+      --accent-green: #4ade80;
+      --border-color: var(--border);
+      --border-highlight: var(--border-strong);
+      --tag-bg: var(--accent-subtle);
       --highlight-yellow: #fef08a;
       --highlight-yellow-text: #854d0e;
     }
@@ -37,17 +39,21 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg-primary);
       color: var(--text-main);
       line-height: 1.7;
-      display: flex;
       min-height: 100vh;
     }
 
-    ::-webkit-scrollbar { width: 5px; }
+    .masterclass-shell {
+      display: flex;
+      min-height: calc(100vh - 57px);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg-primary); }
-    ::-webkit-scrollbar-thumb { background: var(--accent-blue); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
 
     .back-portfolio-btn {
       display: inline-flex;
@@ -93,13 +99,13 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: var(--accent-blue);
+      background: var(--accent-btn, #1d4ed8);
       color: #fff;
-      border: none;
+      border: 1px solid var(--border-strong);
       cursor: pointer;
       font-size: 1.1rem;
       font-weight: 700;
-      box-shadow: 0 6px 20px rgba(79, 142, 247, 0.4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       display: none;
       align-items: center;
       justify-content: center;
@@ -110,48 +116,49 @@
 
     /* Sidebar Navigation */
     #sidebar {
-      width: 320px;
+      width: 300px;
       background: var(--bg-secondary);
       border-right: 1px solid var(--border-color);
       position: fixed;
-      top: 0;
+      top: 57px;
       bottom: 0;
       left: 0;
       overflow-y: auto;
-      padding: 1.5rem 1rem;
+      padding: 1.25rem 1rem;
       z-index: 100;
     }
 
     #sidebar h2 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .badge-sub {
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      font-weight: 500;
       padding: 2px 8px;
       border-radius: 9999px;
-      background: rgba(45, 212, 191, 0.15);
-      color: var(--accent-teal);
+      background: var(--accent-subtle);
+      color: var(--accent-blue);
       display: inline-block;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
 
     .search-box {
       width: 100%;
-      background: #1f2937;
+      background: var(--bg-page);
       border: 1px solid var(--border-color);
       border-radius: 8px;
       padding: 8px 12px;
-      color: #fff;
+      color: var(--text-main);
       font-size: 0.85rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.1rem;
       outline: none;
     }
     .search-box:focus {
@@ -204,26 +211,24 @@
 
     /* Main Content Area */
     #main-content {
-      margin-left: 320px;
+      margin-left: 300px;
       flex: 1;
-      padding: 2.5rem 3.5rem;
-      max-width: 1200px;
+      padding: 2.25rem 3rem 4rem;
+      max-width: 1120px;
     }
 
     header.main-header {
-      margin-bottom: 3rem;
+      margin-bottom: 2.25rem;
       border-bottom: 1px solid var(--border-color);
-      padding-bottom: 2rem;
+      padding-bottom: 1.75rem;
     }
 
     header h1 {
-      font-size: 2.4rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #fff 30%, var(--accent-blue) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.8rem;
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      margin-bottom: 0.7rem;
     }
 
     .subtitle {
@@ -266,7 +271,7 @@
     }
 
     .q-num-pill {
-      background: linear-gradient(135deg, var(--accent-blue), #2563eb);
+      background: #1d4ed8;
       color: #fff;
       font-size: 0.78rem;
       font-weight: 700;
@@ -296,10 +301,10 @@
 
     /* Highlight Key Concepts */
     .key-point {
-      background: rgba(56, 189, 248, 0.08);
-      border-left: 4px solid var(--accent-blue);
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(96, 165, 250, 0.25);
       padding: 0.9rem 1.2rem;
-      border-radius: 0 8px 8px 0;
+      border-radius: 8px;
       margin: 1rem 0;
       font-size: 0.95rem;
     }
@@ -309,10 +314,10 @@
     }
 
     .alert-box {
-      background: rgba(251, 191, 36, 0.08);
-      border-left: 4px solid var(--accent-amber);
+      background: rgba(251, 191, 36, 0.07);
+      border: 1px solid rgba(251, 191, 36, 0.28);
       padding: 0.9rem 1.2rem;
-      border-radius: 0 8px 8px 0;
+      border-radius: 8px;
       margin: 1rem 0;
       font-size: 0.95rem;
     }
@@ -468,9 +473,9 @@
     }
     .fact-card {
       width: 270px;
-      background: linear-gradient(145deg, #1e1b4b, #0f172a);
+      background: #141821;
       border: 2px solid var(--accent-amber);
-      box-shadow: 0 0 25px rgba(251, 191, 36, 0.2);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
     }
     .fact-card:hover {
       border-color: #fde047;
@@ -520,7 +525,7 @@
       font-weight: 800;
       padding: 1px 5px;
       border-radius: 3px;
-      background: #0284c7;
+      background: #0369a1;
       color: #fff;
       margin-right: 5px;
     }
@@ -561,10 +566,51 @@
       border-radius: 3px;
     }
 
+    .exec-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    .exec-node {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-highlight);
+      border-radius: 6px;
+      padding: 0.35rem 0.65rem;
+      color: var(--text-main);
+    }
+    .exec-node span {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+    .exec-arrow {
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .pro-promo-banner {
+      margin-top: 2.5rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--pro-border);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .pro-promo-banner h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+    .pro-promo-banner p { font-size: 0.88rem; color: var(--text-muted); margin: 0; }
+    .pro-promo-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
     /* Responsive */
     @media (max-width: 900px) {
-      body { flex-direction: column; overflow-x: hidden; }
-      #sidebar { width: 100%; position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border-color); }
+      .masterclass-shell { flex-direction: column; }
+      #sidebar { width: 100%; position: relative; top: 0; height: auto; border-right: none; border-bottom: 1px solid var(--border-color); }
       #main-content { margin-left: 0; padding: 1.25rem; max-width: 100%; }
       .q-card { padding: 1.25rem; overflow-x: auto; }
       .custom-table { display: block; overflow-x: auto; white-space: nowrap; }
@@ -572,12 +618,24 @@
   </style>
 </head>
 <body>
+  <header class="hub-topbar" style="position:sticky;top:0;z-index:200;">
+    <div class="hub-topbar-inner">
+      <div class="hub-topbar-left">
+        <a href="index.html" class="hub-logo">DB<span>.</span></a>
+        <a href="index.html" class="hub-nav-link"><i class="fas fa-arrow-left" aria-hidden="true"></i> Portfolio</a>
+        <a href="databricks_interview_masterclass.html" class="hub-nav-link is-active">Masterclass (18+)</a>
+        <a href="interview_question_bank.html" class="hub-nav-link">Question Bank</a>
+        <a href="https://debaguddu.github.io/Mock_Exam_CCA-F/" target="_blank" rel="noopener" class="hub-nav-link">CCA-F Exam</a>
+        <a href="resume_builder.html" class="hub-nav-link">Resume Builder</a>
+      </div>
+      <span class="tier-pill is-free" data-page-tier>FREE</span>
+    </div>
+  </header>
 
+  <div class="masterclass-shell">
   <!-- SIDEBAR NAVIGATION -->
   <aside id="sidebar">
-    <a href="index.html" class="back-portfolio-btn">← Back to Portfolio</a>
-    <a href="interview_question_bank.html" class="back-portfolio-btn" style="margin-top:-0.5rem;">📚 Full DE Question Bank</a>
-    <h2>🎯 DE Interview Master</h2>
+    <h2>DE Interview Master</h2>
     <span class="badge-sub">Azure Databricks & Spark 2026</span>
     <input type="text" id="searchBar" class="search-box" placeholder="🔍 Search topics..." onkeyup="filterTopics()">
 
@@ -839,7 +897,7 @@ VACUUM bronze_catalog.raw_data.claims RETAIN 720 HOURS;</code></pre>
           <span class="tag">Reconciliation</span>
         </div>
       </div>
-      <p><strong>What is it?</strong> Automated validation and reconciliation rules executed between pipeline layers (Source $\to$ Bronze $\to$ Silver $\to$ Gold) to guarantee data integrity.</p>
+      <p><strong>What is it?</strong> Automated validation and reconciliation rules executed between pipeline layers (Source → Bronze → Silver → Gold) to guarantee data integrity.</p>
 
       <div class="key-point">
         <strong>The 4 Validation Steps We Perform:</strong>
@@ -1370,7 +1428,7 @@ df_simple_dedup = df_claims.sort(col("LastModifiedDate").desc()).dropDuplicates(
       <p>The <strong>Catalyst Optimizer</strong> is Spark's query execution engine. Whether you write SQL or PySpark DataFrame code, Catalyst transforms your high-level code into optimized Java bytecode in <strong>4 stages</strong>:</p>
 
       <div class="key-point">
-        <strong>Stage 1: Analysis (Unresolved $\to$ Resolved Logical Plan)</strong>
+        <strong>Stage 1: Analysis (Unresolved → Resolved Logical Plan)</strong>
         <br>Checks table and column names against the Catalog (Unity Catalog or Hive Metastore) to ensure they actually exist and verifies data types.
       </div>
       <div class="key-point">
@@ -1428,8 +1486,15 @@ df_simple_dedup = df_claims.sort(col("LastModifiedDate").desc()).dropDuplicates(
 
       <div class="alert-box">
         <strong>Spark Execution Hierarchy (Memorize this order!):</strong>
-        <br>
-        $$\mathbf{Application} \longrightarrow \mathbf{Job} \ (\text{Triggered by an Action}) \longrightarrow \mathbf{Stage} \ (\text{Divided by Shuffles}) \longrightarrow \mathbf{Task} \ (\text{1 Task per Partition})$$
+        <div class="exec-flow" role="img" aria-label="Application to Job to Stage to Task">
+          <div class="exec-node">Application</div>
+          <span class="exec-arrow" aria-hidden="true">→</span>
+          <div class="exec-node">Job <span>(Triggered by Action)</span></div>
+          <span class="exec-arrow" aria-hidden="true">→</span>
+          <div class="exec-node">Stage <span>(Divided by Shuffles)</span></div>
+          <span class="exec-arrow" aria-hidden="true">→</span>
+          <div class="exec-node">Task <span>(1 per Partition)</span></div>
+        </div>
       </div>
 
       <div class="key-point">
@@ -1501,7 +1566,7 @@ df_simple_dedup = df_claims.sort(col("LastModifiedDate").desc()).dropDuplicates(
         <strong>1. Small File Problem:</strong> Frequent micro-batches created 50,000 tiny files. Solved by enabling <code>autoOptimize.optimizeWrite</code> and scheduling weekly <code>OPTIMIZE + VACUUM</code>.
       </div>
       <div class="key-point">
-        <strong>2. Slow Delta MERGE (45 min $\to$ 6 min):</strong> Solved by <code>ZORDER BY (ClaimID, ClaimDate)</code> and adding partition filters in the <code>ON</code> clause.
+        <strong>2. Slow Delta MERGE (45 min → 6 min):</strong> Solved by <code>ZORDER BY (ClaimID, ClaimDate)</code> and adding partition filters in the <code>ON</code> clause.
       </div>
       <div class="key-point">
         <strong>3. Driver OOM:</strong> Developers running <code>.collect()</code> on millions of rows. Replaced with <code>.show(10)</code> and configured <code>spark.driver.maxResultSize</code>.
@@ -1769,7 +1834,7 @@ ORDER BY TotalSettledAmount DESC;</code></pre>
         </tr>
         <tr>
           <td><strong>Snowflake Schema</strong></td>
-          <td><strong>Normalized</strong> (Dimensions split into sub-dimensions, e.g. Customer $\to$ City $\to$ State)</td>
+          <td><strong>Normalized</strong> (Dimensions split into sub-dimensions, e.g. Customer → City → State)</td>
           <td>Zero data redundancy; saves storage space</td>
           <td>Complex multi-table joins; slower query performance in BI tools</td>
           <td>Legacy On-Prem Data Warehouses with strict storage limits</td>
@@ -1793,11 +1858,27 @@ ORDER BY TotalSettledAmount DESC;</code></pre>
       </div>
     </section>
 
+    <section class="pro-promo-banner" aria-label="Explore Pro Knowledge Hub">
+      <div>
+        <span class="tier-pill is-pro" style="margin-bottom:0.5rem;">PRO · FREE PREVIEW</span>
+        <h3>Continue with the Pro Question Bank &amp; Resume Builder</h3>
+        <p>Explore 103+ Azure, AWS, GCP, SQL, PySpark &amp; Python Q&amp;As or export an ATS-friendly Technical Architect resume.</p>
+      </div>
+      <div class="pro-promo-actions">
+        <a href="interview_question_bank.html" class="hub-nav-link is-active">Open Question Bank →</a>
+        <a href="resume_builder.html" class="hub-nav-link">Open Resume Builder →</a>
+      </div>
+    </section>
+
   </main>
+  </div>
 
   <button id="backToTop" class="back-to-top" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
+  <script src="assets/js/freemium.js"></script>
   <script>
+    initPageTierBadge('masterclass');
+    attachCopyButtons();
     const topBtn = document.getElementById('backToTop');
     const navLinks = document.querySelectorAll('#sidebar .nav-item a');
     const qSections = document.querySelectorAll('section.q-card');
